@@ -114,7 +114,7 @@ sequence   = within < playMs
           Clients sync through a single public GET (a Lambda Function URL) that returns the anchor plus <code className={code}>serverNow</code>. The browser computes <code className={code}>offset = serverNow − Date.now()</code> once, then derives everything from <code className={code}>Date.now() + offset</code>. The client&apos;s <code className={code}>setInterval</code>&nbsp;doesn&apos;t own any state, it just repaints from the shared clock. I verified it the honest way: three browsers side by side, same sequence, every tick.
         </p>
         <p className={p}>
-          One guardian Lambda runs hourly via EventBridge, with a single job: make sure the anchor exists (an idempotent conditional write). In V1 it&apos;s a safety net. In V2, when Rally ingests real NBA feeds, that seam becomes the match-transition logic.
+          One guardian Lambda runs hourly via EventBridge, with a single job: make sure the anchor exists (an idempotent conditional write). In V1 it&apos;s a safety net. If Rally ever moved to live games, that seam would become the match-transition logic.
         </p>
 
         <h2 className={h2}>Problem #2: a live multiplayer leaderboard without a scoring server</h2>
@@ -158,7 +158,7 @@ sequence   = within < playMs
           The relay also keeps no history: join mid-loop and you only see picks sent after you connected, so other players&apos; points can be undercounted until the next loop resets everyone. Fixing it means storing picks per loop and replaying them on connect, same V2 hardening batch.
         </p>
         <p className={p}>
-          And it&apos;s a replay, labeled as such (<code className={code}>REPLAY · 2019 FIBA WORLD CUP · LOOP #n</code>). No fake &quot;live&quot;. The seed is the real play-by-play of the bronze final: 73 events, every point attributed, quarter scores verified against the official box score. V2 swaps the frozen seed for real-time NBA feeds: webhook ingestion, push instead of derivation, idempotent writes, the part of the roadmap where the guardian Lambda gets its real job.
+          And it&apos;s a replay, labeled as such (<code className={code}>REPLAY · 2019 FIBA WORLD CUP · LOOP #n</code>). No fake &quot;live&quot;. The seed is the real play-by-play of the bronze final: 73 events, every point attributed, quarter scores verified against the official box score. V2 keeps the replay and hardens the server: picks stored per loop, late picks rejected, and a leaderboard computed on demand by the same engine.
         </p>
         <p className={p}>
           Also out of scope, permanently: real money. Rally is a fan-engagement game. No betting, ever.
