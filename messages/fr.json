@@ -206,7 +206,7 @@
     "prodIntro": "Pas de streaming, juste l'essentiel du match en direct et de quoi jouer avec. L'idée : transformer un spectateur passif en joueur actif, sans argent, juste pour le fun.",
     "f1Desc": "score, quart-temps et chrono, dérivés du moteur en continu",
     "f2Desc": "la dynamique du match d'un coup d'oeil, la signature visuelle",
-    "f3Desc": "qui marque les prochains points, qui gagne le quart-temps",
+    "f3Desc": "qui mène à la fin du premier quart-temps, qui est meilleur marqueur à la mi-temps, qui gagne le bronze",
     "f4Desc": "ta progression face aux bots et aux autres joueurs, en direct",
     "f5Desc": "le fil des actions, en temps réel",
     "archLabel": "l'architecture",
@@ -223,10 +223,10 @@
     "f1Label": "Scoreboard live",
     "f2Label": "Barre de momentum",
     "f3Label": "Pronostics pour le fun",
-    "f4Label": "Classement et badges",
+    "f4Label": "Classement partagé",
     "f5Label": "Play-by-play",
     "statusTitle": "V1 complète, en ligne.",
-    "statusBody": "La V1 tourne sur un match figé France-Australie, ce qui la découple de toute API sportive. Tout est déjà là : horloge partagée, présence des joueurs en direct, et un classement multijoueur où chacun voit le même résultat. La suite : une vraie source de données sportive, des comptes joueurs et plus de badges. C'est mon terrain de jeu pour pousser le temps réel et AWS en conditions réelles.",
+    "statusBody": "La V1 tourne sur un match figé France-Australie, ce qui la découple de toute API sportive. Tout est déjà là : horloge partagée, présence des joueurs en direct, et un classement multijoueur où chacun voit le même résultat. La suite : des pronostics vérifiés et comptés côté serveur, puis une refonte complète du design. C'est mon terrain de jeu pour pousser le temps réel et AWS en conditions réelles.",
     "writeupCta": "Lire le write-up technique complet (en anglais)"
   }
 }
