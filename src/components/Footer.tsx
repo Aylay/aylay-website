@@ -1,9 +1,11 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { beavers } from "@/lib/beavers";
 import ContactForm from "./ContactForm";
 
 export default function Footer() {
   const f = useTranslations("footer");
+  const locale = useLocale();
   const year = new Date().getFullYear();
   const ext = "text-(--muted) hover:text-coral transition-colors duration-140";
 
@@ -24,8 +26,8 @@ export default function Footer() {
             <a className={ext} href="https://github.com/aylay" rel="me noopener noreferrer" target="_blank" title={f("github")}>GitHub</a>
             <a className={ext} href="https://www.linkedin.com/in/lucasattali/" rel="me noopener noreferrer" target="_blank" title={f("linkedin")}>LinkedIn</a>
             <a className={ext} href="https://www.instagram.com/aylllay/" rel="me noopener noreferrer" target="_blank" title={f("instagram")}>Instagram</a>
-            <a className={ext} href="https://beavers-agency.fr/" rel="noopener noreferrer" target="_blank" title={f("beavers")}>Beavers</a>
-            <a className={ext} href="https://www.skalp.shop/" rel="noopener noreferrer" target="_blank" title={f("skalp")}>Skalp</a>
+            <a className={ext} href={beavers(locale)} rel="noopener" target="_blank" title={f("beavers")}>Beavers</a>
+            <a className={ext} href="https://www.skalp.shop/" rel="noopener" target="_blank" title={f("skalp")}>Skalp</a>
           </nav>
 
           <nav className="flex gap-2.5 font-mono text-xs text-faint" aria-label={f("ariaLegal")}>

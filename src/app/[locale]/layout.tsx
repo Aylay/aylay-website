@@ -41,20 +41,18 @@ export default async function LocaleLayout({
     "@type": "Person",
     name: "Lucas Attali",
     alternateName: "Aylay",
-    jobTitle: locale === "fr" ? "Développeur fullstack, cofondateur" : "Fullstack developer, co-founder",
+    jobTitle: locale === "fr" ? "Développeur fullstack, cofondateur et directeur de production de Beavers" : "Fullstack developer, co-founder and head of production at Beavers",
     url: "https://lucas-attali.me",
-    image: `https://lucas-attali.me/img/og-image-${locale}.png`,
+    image: `https://lucas-attali.me/og-image-${locale}.png`,
     address: { "@type": "PostalAddress", addressLocality: "Roquebrune-sur-Argens", addressRegion: "PACA", addressCountry: "FR" },
     worksFor: [
       { "@type": "Organization", name: "Beavers", url: "https://beavers-agency.fr" },
       { "@type": "Organization", name: "Skalp", url: "https://www.skalp.shop" },
     ],
-    knowsAbout: ["Next.js", "React", "SvelteKit", "TypeScript", "SEO", "E-commerce", "Netlinking"],
+    knowsAbout: ["Next.js", "React", "SvelteKit", "TypeScript", "SEO", "E-commerce", "Netlinking", "Server-side tracking"],
     sameAs: [
       "https://github.com/aylay",
       "https://www.linkedin.com/in/lucasattali/",
-      "https://beavers-agency.fr/",
-      "https://www.skalp.shop/",
       "https://www.instagram.com/aylllay/",
     ],
   };

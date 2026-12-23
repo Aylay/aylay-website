@@ -7,6 +7,7 @@ import ArticleCard from "@/components/ArticleCard";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { buildMetadata } from "@/lib/seo";
+import { beavers } from "@/lib/beavers";
 import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata({
@@ -85,9 +86,9 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,270px),1fr))] gap-4">
           {/* Beavers : renvoie vers le site de l'agence */}
           <a
-            href="https://beavers-agency.fr/"
+            href={beavers(locale)}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
             aria-label={t("beaversCardAria")}
             className="block h-full rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt-ink"
           >
@@ -100,7 +101,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
           <a
             href="https://www.skalp.shop/"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
             aria-label={t("skalpCardAria")}
             className="block h-full rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-ink"
           >

@@ -7,6 +7,7 @@ import PageHero from "@/components/PageHero";
 import SectionHeader from "@/components/SectionHeader";
 import MetricCard from "@/components/MetricCard";
 import { buildMetadata } from "@/lib/seo";
+import { beavers } from "@/lib/beavers";
 
 export async function generateMetadata({
   params,
@@ -33,6 +34,8 @@ export default function Realisations({
   const t = useTranslations("work");
   const tHome = useTranslations("home");
 
+  const cases = beavers(locale, "/cas", "/case-studies");
+
   const build = [
     ["SvelteKit", t("buildStorefront")],
     ["Strapi", t("buildCatalogue")],
@@ -52,28 +55,20 @@ export default function Realisations({
         ledeClass="max-w-[54ch]"
       />
 
-      {/* 01 Beavers : SEO + développement */}
+      {/* 01 Beavers : chiffres publiés, liés aux fiches clients */}
       <section className="py-[clamp(52px,9vw,92px)] wrap">
         <SectionHeader number="01" title="Beavers" className="mb-3.5" />
         <p className="text-muted max-w-[60ch] mb-7.5 rv">{t("realBeaversIntro")}</p>
 
-        <p className="font-mono text-[12px] tracking-[.08em] text-cobalt-ink mt-7.5 mb-3.5 lowercase rv">seo</p>
         <div className="metrics rv">
-          <MetricCard num="x8" label={t("mSeoKw1Lbl")} tag={t("mSeoKw1Tag")} />
-          <MetricCard num="40x" label={t("mSeoTrafLbl")} tag="B2B / services" />
-          <MetricCard num="x30" label="impressions" tag={t("mSeoImpTag")} />
-          <MetricCard num="+100%" label={t("mSeoKwLbl")} tag={t("mSeoInsTag")} />
-        </div>
-
-        <p className="font-mono text-[12px] tracking-[.08em] text-cobalt-ink mt-7.5 mb-3.5 lowercase rv">{t("realPillarDev")}</p>
-        <div className="metrics rv">
-          <MetricCard num="99%" label="Lighthouse" tag={t("mDevLighTag")} />
-          <MetricCard num="+30" label="sites & landing pages" tag={t("mDevSitesTag")} />
-          <MetricCard num="GTM" label={t("mDevGtmLbl")} tag={t("mDevGtmTag")} />
+          <MetricCard num="×14" label={t("mKeuneLbl")} tag={t("mKeuneTag")} href={`${cases}/keune`} />
+          <MetricCard num={t("mRichardNum")} label={t("mRichardLbl")} tag={t("mRichardTag")} href={`${cases}/cafes-richard`} />
+          <MetricCard num="5 sites" label={t("mEntisLbl")} tag={t("mEntisTag")} href={`${cases}/groupe-entis`} />
+          <MetricCard num="100/100" label={t("mLighthouseLbl")} tag={t("mLighthouseTag")} href={beavers(locale, "/sites-internet", "/websites")} />
         </div>
         <p className="font-mono text-[11px] text-faint mt-5.5 rv">{t("realBeaversNote")}</p>
         <div className="mt-6 rv">
-          <Button href="https://beavers-agency.fr/">{t("beaversCta")}</Button>
+          <Button href={cases}>{t("beaversCta")}</Button>
         </div>
       </section>
 
@@ -101,17 +96,21 @@ export default function Realisations({
       <section className="bg-teal-deep text-cloud">
         <div className="wrap py-[clamp(48px,8vw,88px)] rv">
           <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("realJcLabel")}</p>
-          <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] mb-4.5 max-w-[16ch]">{t("realJcH2")}</h2>
+          <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] mb-4.5 max-w-[22ch]">{t("realJcH2")}</h2>
           <p className="text-cloud/92 max-w-[62ch] mb-7.5">{t("realJcP")}</p>
           <div className="jc-stats">
             <div>
-              <div className="font-display font-bold text-[clamp(40px,7vw,72px)] text-saffron leading-none tracking-[-0.02em]">14 000</div>
-              <div className="font-mono text-[12px] text-cloud/82 mt-2 max-w-[22ch]">{t("jcStat1Lbl")}</div>
+              <div className="font-display font-bold text-[clamp(40px,7vw,72px)] text-saffron leading-none tracking-[-0.02em]">14</div>
+              <div className="font-mono text-[12px] text-cloud/82 mt-2 max-w-[30ch]">{t("jcStat1Lbl")}</div>
             </div>
             <div>
-              <div className="font-display font-bold text-[clamp(40px,7vw,72px)] text-saffron leading-none tracking-[-0.02em]">~3 <span className="text-[.5em]">{t("jcStat2Unit")}</span></div>
-              <div className="font-mono text-[12px] text-cloud/82 mt-2 max-w-[22ch]">{t("jcStat2Lbl")}</div>
+              <div className="font-display font-bold text-[clamp(40px,7vw,72px)] text-saffron leading-none tracking-[-0.02em]">{t("jcStat2Num")}</div>
+              <div className="font-mono text-[12px] text-cloud/82 mt-2 max-w-[30ch]">{t("jcStat2Lbl")}</div>
             </div>
+          </div>
+          <div className="flex flex-wrap gap-3 mt-7">
+            <Button href={beavers(locale, "/jeux-concours", "/brand-contests")}>{t("jcCtaOffer")}</Button>
+            <Button href={`${cases}/luxottica`} variant="secondary-cobalt">{t("jcCtaCase")}</Button>
           </div>
         </div>
       </section>
