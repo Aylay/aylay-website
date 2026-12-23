@@ -67,7 +67,13 @@ export default function About({
         <div className="grid grid-cols-[1.4fr_0.85fr] max-[820px]:grid-cols-1 gap-[clamp(28px,5vw,60px)] items-start rv">
           <div className="[&>p]:text-[17px] [&>p]:leading-[1.72] [&>p]:mb-4.5 [&>p]:max-w-[60ch] [&>p:last-child]:mb-0">
             <p>{t("aboutP1")}</p>
-            <p>{t("aboutPSkalp")}</p>
+            <p>
+              {t.rich("aboutPSkalp", {
+                olen: (c) => (
+                  <a href="https://useolen.com/" target="_blank" rel="noopener" className="text-cobalt-ink underline underline-offset-4">{c}</a>
+                ),
+              })}
+            </p>
             <p>{t("aboutP2")}</p>
             <p>{t("aboutP3")}</p>
           </div>

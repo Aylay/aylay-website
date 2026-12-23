@@ -42,6 +42,7 @@ export default function Parcours({
       <section className="py-[clamp(52px,9vw,92px)] wrap">
         <SectionHeader number="01" title={t("expSec1")} />
         <ol className="tl rv">
+          <TimelineItem year={t("tlOlenYear")} tag={t("tlOlenTag")} name="Olen" role={t("tlOlenRole")} description={t("tlOlenDesc")} colorClass="c-teal" />
           <TimelineItem year={t("tlSkalpYear")} tag="e-commerce" name="Skalp" role={t("tlSkalpRole")} description={t("tlSkalpDesc")} colorClass="c-coral" />
           <TimelineItem year={t("tlBeaversYear")} tag={t("tlBeaversTag")} name="Beavers" role={t("tlBeaversRole")} description={t("tlBeaversDesc")} colorClass="c-cobalt" />
           <TimelineItem year="2019 → 2022" tag={t("tlIndepTag")} name={t("tlIndepName")} role={t("tlIndepRole")} description={t("tlIndepDesc")} colorClass="c-teal" />

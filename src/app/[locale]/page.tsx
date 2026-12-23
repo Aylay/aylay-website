@@ -75,6 +75,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
         <div className="wrap flex flex-wrap items-center gap-x-6.5 gap-y-3.5 py-4.5 font-mono text-xs text-faint">
           <span><b className="text-muted font-normal">Beavers</b> · 2019</span>
           <span><b className="text-muted font-normal">Skalp</b> · 2025</span>
+          <span><b className="text-muted font-normal">Olen</b> · 2026</span>
           <span><b className="text-muted font-normal">{t("railDeveloper")}</b></span>
           <span className="ml-auto" aria-hidden="true">svelte · react · ts · tailwind · strapi · stripe · brevo</span>
         </div>
@@ -110,10 +111,18 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
             </ArticleCard>
           </a>
 
-          {/* Netlinking SaaS : en préparation, pas de lien */}
-          <ArticleCard tag={t("codeTag")} year={t("codeTag2")} title={t("codeTitle")} color="teal">
-            {t("codeBody")}
-          </ArticleCard>
+          {/* Olen : renvoie vers le site du produit */}
+          <a
+            href="https://useolen.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label={t("olenCardAria")}
+            className="block h-full rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-ink"
+          >
+            <ArticleCard tag="saas" year="2026" title="Olen" color="teal" cta={t("olenCardLink")}>
+              {t("olenBody")}
+            </ArticleCard>
+          </a>
 
           {/* Rally : renvoie vers la fiche projet interne */}
           <Link

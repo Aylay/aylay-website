@@ -115,6 +115,19 @@ export default function Realisations({
         </div>
       </section>
 
+      {/* Olen : produit perso en ligne */}
+      <section className="py-[clamp(52px,9vw,92px)] wrap">
+        <div className="border border-line border-l-4 border-l-cobalt rounded-xl p-[clamp(24px,4vw,38px)] bg-card rv">
+          <p className="font-mono text-[11px] tracking-widest text-cobalt-ink mb-2.5">{t("olenLabel")}</p>
+          <h2 className="font-display font-semibold text-[clamp(24px,4vw,38px)] tracking-[-0.02em] mb-3 max-w-[20ch]">{t("olenH")}</h2>
+          <p className="text-muted max-w-[62ch] mb-6.5">{t("olenP")}</p>
+          <div className="flex flex-wrap gap-3">
+            <Button href="https://useolen.com/">{t("olenCta")}</Button>
+            <Button href="https://useolen.com/demo/#rapport" variant="secondary">{t("olenCtaDemo")}</Button>
+          </div>
+        </div>
+      </section>
+
       {/* Rally : bande cobalt, renvoie vers la fiche projet */}
       <section className="bg-cobalt text-cloud">
         <div className="wrap py-[clamp(48px,8vw,88px)] rv">
@@ -122,15 +135,6 @@ export default function Realisations({
           <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] mb-4.5 max-w-[18ch]">{t("rallyH")}</h2>
           <p className="text-cloud/92 max-w-[62ch] mb-6.5">{t("rallyP")}</p>
           <Button href="/projets/rally">{t("rallyCta")}</Button>
-        </div>
-      </section>
-
-      {/* SaaS netlinking : produit perso en préparation */}
-      <section className="py-[clamp(52px,9vw,92px)] wrap">
-        <div className="border border-line border-l-4 border-l-cobalt rounded-xl p-[clamp(24px,4vw,38px)] bg-card rv">
-          <p className="font-mono text-[11px] tracking-widest text-cobalt-ink mb-2.5">{t("nlLabel")}</p>
-          <h2 className="font-display font-semibold text-[clamp(24px,4vw,38px)] tracking-[-0.02em] mb-3 max-w-[20ch]">{t("nlH")}</h2>
-          <p className="text-muted max-w-[62ch]">{t("nlP")}</p>
         </div>
       </section>
 

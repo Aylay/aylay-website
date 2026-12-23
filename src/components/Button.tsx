@@ -18,8 +18,8 @@ export default function Button({
   variant?: Variant;
   children: React.ReactNode;
 }) {
-  // Beavers et Skalp sont mes sites : on leur laisse voir d'où vient la visite.
-  const rel = /^https:\/\/(beavers-agency\.fr|www\.skalp\.shop)/.test(href) ? "noopener" : "noopener noreferrer";
+  // Beavers, Skalp et Olen sont mes sites : on leur laisse voir d'où vient la visite.
+  const rel = /^https:\/\/(beavers-agency\.fr|www\.skalp\.shop|useolen\.com)/.test(href) ? "noopener" : "noopener noreferrer";
   const cls = `font-sans text-[15px] font-semibold px-6 py-3.25 rounded-lg border-2 duration-140 hover:-translate-y-0.5 inline-block ${styles[variant]}`;
   return href.startsWith("/") ? (
     <Link href={href} className={cls}>{children}</Link>

@@ -28,6 +28,7 @@ export default function Footer() {
             <a className={ext} href="https://www.instagram.com/aylllay/" rel="me noopener noreferrer" target="_blank" title={f("instagram")}>Instagram</a>
             <a className={ext} href={beavers(locale)} rel="noopener" target="_blank" title={f("beavers")}>Beavers</a>
             <a className={ext} href="https://www.skalp.shop/" rel="noopener" target="_blank" title={f("skalp")}>Skalp</a>
+            <a className={ext} href="https://useolen.com/" rel="noopener" target="_blank" title={f("olen")}>Olen</a>
           </nav>
 
           <nav className="flex gap-2.5 font-mono text-xs text-faint" aria-label={f("ariaLegal")}>
