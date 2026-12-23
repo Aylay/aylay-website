@@ -5,7 +5,8 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { useTranslations, useLocale } from "next-intl";
 import Button from "@/components/Button";
 import Horizon from "@/components/Horizon";
-import { buildMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { buildMetadata, BASE, PERSON_ID } from "@/lib/seo";
 import { beavers } from "@/lib/beavers";
 import { nobreak } from "@/lib/nobreak";
 import padel from "@/assets/lucas-padel-skalp.webp";
@@ -48,6 +49,15 @@ export default function About({
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          url: `${BASE}${locale === "en" ? "/en" : ""}/a-propos`,
+          inLanguage: locale,
+          mainEntity: { "@id": PERSON_ID },
+        }}
+      />
       {/* Hero : bande cobalt, grille texte / photo padel */}
       <section className="bg-cobalt text-cloud py-[clamp(48px,9vw,92px)]">
         <div className="wrap grid grid-cols-[1.05fr_0.95fr] max-[820px]:grid-cols-1 gap-[clamp(28px,5vw,60px)] items-center">

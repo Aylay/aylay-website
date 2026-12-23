@@ -7,6 +7,8 @@ import Reveal from "@/components/Reveal";
 import { Providers } from "@/components/providers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { BASE, PERSON_ID } from "@/lib/seo";
 import "../globals.css";
 
 import type { Metadata, Viewport } from "next";
@@ -36,18 +38,19 @@ export default async function LocaleLayout({
   setRequestLocale(locale); // permet le rendu statique (sinon tout passe en dynamique)
   const t = await getTranslations("nav");
 
-  const personLd = {
-    "@context": "https://schema.org",
+  const person = {
     "@type": "Person",
+    "@id": PERSON_ID,
     name: "Lucas Attali",
     alternateName: "Aylay",
     jobTitle: locale === "fr" ? "Développeur fullstack, cofondateur et directeur de production de Beavers" : "Fullstack developer, co-founder and head of production at Beavers",
-    url: "https://lucas-attali.me",
-    image: `https://lucas-attali.me/og-image-${locale}.png`,
+    url: BASE,
+    image: `${BASE}/lucas-attali.jpg`,
     address: { "@type": "PostalAddress", addressLocality: "Roquebrune-sur-Argens", addressRegion: "PACA", addressCountry: "FR" },
     worksFor: [
       { "@type": "Organization", name: "Beavers", url: "https://beavers-agency.fr" },
       { "@type": "Organization", name: "Skalp", url: "https://www.skalp.shop" },
+      { "@type": "Organization", name: "Olen", url: "https://useolen.com" },
     ],
     knowsAbout: ["Next.js", "React", "SvelteKit", "TypeScript", "SEO", "E-commerce", locale === "fr" ? "Netlinking" : "Link building", "Server-side tracking"],
     sameAs: [
@@ -55,6 +58,15 @@ export default async function LocaleLayout({
       "https://www.linkedin.com/in/lucasattali/",
       "https://www.instagram.com/aylllay/",
     ],
+  };
+  const website = {
+    "@type": "WebSite",
+    "@id": `${BASE}/#website`,
+    url: BASE,
+    name: "Lucas Attali",
+    alternateName: "Aylay",
+    inLanguage: ["fr", "en"],
+    publisher: { "@id": PERSON_ID },
   };
 
   return (
@@ -65,10 +77,7 @@ export default async function LocaleLayout({
       data-scroll-behavior="smooth"
     >
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={{ "@context": "https://schema.org", "@graph": [person, website] }} />
         <NextIntlClientProvider>
           <Providers>
             <a href="#main" className="skip">{t("skip")}</a>

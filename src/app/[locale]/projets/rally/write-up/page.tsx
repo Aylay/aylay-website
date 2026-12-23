@@ -2,11 +2,28 @@ import { use } from "react";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import JsonLd from "@/components/JsonLd";
+import { BASE, PERSON_ID, breadcrumb } from "@/lib/seo";
 
 const CANONICAL = "https://lucas-attali.me/en/projets/rally/write-up";
 const TITLE = "Rally: a shared real-time game where the server only steps in where trust matters";
 const DESCRIPTION =
   "How Rally, a match companion built with React, TypeScript and AWS, makes every client derive the same clock while the server settles which picks count.";
+
+const ARTICLE_LD = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: TITLE,
+  description: DESCRIPTION,
+  image: `${BASE}/og-image-rally.png`,
+  // À mettre à jour quand le texte de l'article change.
+  datePublished: "2026-07-01",
+  dateModified: "2026-12-23",
+  inLanguage: "en",
+  mainEntityOfPage: CANONICAL,
+  author: { "@type": "Person", "@id": PERSON_ID, name: "Lucas Attali", url: BASE },
+  publisher: { "@id": PERSON_ID },
+};
 
 export async function generateMetadata({
   params,
@@ -51,6 +68,8 @@ export default function RallyWriteUp({
 
   return (
     <section className="wrap py-[clamp(56px,10vw,120px)]">
+      <JsonLd data={ARTICLE_LD} />
+      <JsonLd data={breadcrumb("en", [["Lucas Attali", ""], ["Work", "/realisations"], ["Rally", "/projets/rally"], ["Technical write-up", "/projets/rally/write-up"]])} />
       <article className="max-w-[70ch] mx-auto" lang="en">
         <Link href="/projets/rally" locale="en" className="inline-flex items-center gap-1.5 font-mono text-[12px] text-cobalt-ink mb-9 hover:gap-2.5 transition-[gap]"
         >

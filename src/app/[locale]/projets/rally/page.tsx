@@ -5,7 +5,8 @@ import { useTranslations } from "next-intl";
 import Button from "@/components/Button";
 import PageHero from "@/components/PageHero";
 import SectionHeader from "@/components/SectionHeader";
-import { buildMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { buildMetadata, breadcrumb } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 
 const DEMO_URL = "https://rally.lucas-attali.me/";
@@ -34,6 +35,7 @@ export default function RallyProject({
   const { locale } = use(params);
   setRequestLocale(locale);
   const t = useTranslations("rally");
+  const tNav = useTranslations("nav");
 
   const features = [
     [t("f1Label"), t("f1Desc")],
@@ -56,6 +58,7 @@ export default function RallyProject({
 
   return (
     <>
+      <JsonLd data={breadcrumb(locale, [["Lucas Attali", ""], [tNav("work"), "/realisations"], ["Rally", "/projets/rally"]])} />
       <PageHero
         eyebrow={t("eyebrow")}
         title="Rally"
