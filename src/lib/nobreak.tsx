@@ -4,7 +4,7 @@ import { Children, type ReactNode } from "react";
 export function nobreak(node: ReactNode): ReactNode {
   return Children.map(node, (child) =>
     typeof child === "string"
-      ? child.split(/(e-commerce|mono-produit)/i).map((part, i) =>
+      ? child.split(/(e-commerce|mono-produit|single-product)/i).map((part, i) =>
           i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part
         )
       : child
