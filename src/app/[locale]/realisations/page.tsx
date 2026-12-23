@@ -55,45 +55,27 @@ export default function Realisations({
         ledeClass="max-w-[54ch]"
       />
 
-      {/* 01 Beavers : chiffres publiés, liés aux fiches clients */}
-      <section className="py-[clamp(52px,9vw,92px)] wrap">
-        <SectionHeader number="01" title="Beavers" className="mb-3.5" />
-        <p className="text-muted max-w-[60ch] mb-7.5 rv">{t("realBeaversIntro")}</p>
+      {/* 01 Beavers : bande à la couleur de l'agence, toujours sombre (data-theme), chiffres liés aux fiches clients */}
+      <section data-theme="dark" className="bg-beavers text-cloud" style={{ "--card": "#1D0F2B" } as React.CSSProperties}>
+        <div className="py-[clamp(52px,9vw,92px)] wrap">
+          <SectionHeader number="01" title="Beavers" className="mb-3.5" />
+          <p className="text-muted max-w-[60ch] mb-7.5 rv">{t("realBeaversIntro")}</p>
 
-        <div className="metrics rv">
-          <MetricCard num="×14" label={t("mKeuneLbl")} tag={t("mKeuneTag")} href={`${cases}/keune`} />
-          <MetricCard num={t("mRichardNum")} label={t("mRichardLbl")} tag={t("mRichardTag")} href={`${cases}/cafes-richard`} />
-          <MetricCard num="5 sites" label={t("mEntisLbl")} tag={t("mEntisTag")} href={`${cases}/groupe-entis`} />
-          <MetricCard num="100/100" label={t("mLighthouseLbl")} tag={t("mLighthouseTag")} href={beavers(locale, "/sites-internet", "/websites")} />
-        </div>
-        <p className="font-mono text-[11px] text-faint mt-5.5 rv">{t("realBeaversNote")}</p>
-        <div className="mt-6 rv">
-          <Button href={cases}>{t("beaversCta")}</Button>
-        </div>
-      </section>
-
-      {/* Skalp : bande corail */}
-      <section className="bg-coral text-cloud">
-        <div className="wrap py-[clamp(48px,8vw,88px)] rv">
-          <p className="font-mono text-[11px] tracking-[.12em] text-white/82 mb-2">{t("realSkalpLabel")}</p>
-          <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] mb-4.5 max-w-[18ch]">{t("realSkalpH2")}</h2>
-          <p className="text-white/92 max-w-[62ch] mb-6.5">{t("realSkalpP")}</p>
-          <div className="build">
-            {build.map(([name, desc]) => (
-              <div key={name} className="border border-white/38 rounded-[10px] py-3.25 px-3.75">
-                <div className="font-mono text-[13px] font-bold text-white">{name}</div>
-                <div className="text-[13px] text-white/82 mt-0.5">{desc}</div>
-              </div>
-            ))}
+          <div className="metrics rv">
+            <MetricCard num="×14" label={t("mKeuneLbl")} tag={t("mKeuneTag")} href={`${cases}/keune`} />
+            <MetricCard num={t("mRichardNum")} label={t("mRichardLbl")} tag={t("mRichardTag")} href={`${cases}/cafes-richard`} />
+            <MetricCard num="5 sites" label={t("mEntisLbl")} tag={t("mEntisTag")} href={`${cases}/groupe-entis`} />
+            <MetricCard num="100/100" label={t("mLighthouseLbl")} tag={t("mLighthouseTag")} href={beavers(locale, "/sites-internet", "/websites")} />
           </div>
-          <div className="mt-7">
-            <Button href="https://www.skalp.shop/" variant="secondary-cobalt">{t("skalpCta")}</Button>
+          <p className="font-mono text-[11px] text-faint mt-5.5 rv">{t("realBeaversNote")}</p>
+          <div className="mt-6 rv">
+            <Button href={cases}>{t("beaversCta")}</Button>
           </div>
         </div>
       </section>
 
-      {/* Jeux-concours : bande sarcelle profond */}
-      <section className="bg-teal-deep text-cloud">
+      {/* Jeux-concours : bande au violet de Beavers */}
+      <section className="bg-beavers-violet text-cloud">
         <div className="wrap py-[clamp(48px,8vw,88px)] rv">
           <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("realJcLabel")}</p>
           <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] mb-4.5 max-w-[22ch]">{t("realJcH2")}</h2>
@@ -115,15 +97,35 @@ export default function Realisations({
         </div>
       </section>
 
-      {/* Olen : produit perso en ligne */}
-      <section className="py-[clamp(52px,9vw,92px)] wrap">
-        <div className="border border-line border-l-4 border-l-cobalt rounded-xl p-[clamp(24px,4vw,38px)] bg-card rv">
-          <p className="font-mono text-[11px] tracking-widest text-cobalt-ink mb-2.5">{t("olenLabel")}</p>
-          <h2 className="font-display font-semibold text-[clamp(24px,4vw,38px)] tracking-[-0.02em] mb-3 max-w-[20ch]">{t("olenH")}</h2>
-          <p className="text-muted max-w-[62ch] mb-6.5">{t("olenP")}</p>
+      {/* Skalp : bande à la couleur de la marque */}
+      <section className="bg-skalp text-cloud">
+        <div className="wrap py-[clamp(48px,8vw,88px)] rv">
+          <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("realSkalpLabel")}</p>
+          <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] mb-4.5 max-w-[18ch]">{t("realSkalpH2")}</h2>
+          <p className="text-white/92 max-w-[62ch] mb-6.5">{t("realSkalpP")}</p>
+          <div className="build">
+            {build.map(([name, desc]) => (
+              <div key={name} className="border border-white/38 rounded-[10px] py-3.25 px-3.75">
+                <div className="font-mono text-[13px] font-bold text-white">{name}</div>
+                <div className="text-[13px] text-white/82 mt-0.5">{desc}</div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-7">
+            <Button href="https://www.skalp.shop/">{t("skalpCta")}</Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Olen : bande à la couleur du produit */}
+      <section className="bg-olen text-cloud">
+        <div className="wrap py-[clamp(48px,8vw,88px)] rv">
+          <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("olenLabel")}</p>
+          <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] mb-4.5 max-w-[22ch]">{t("olenH")}</h2>
+          <p className="text-cloud/92 max-w-[62ch] mb-6.5">{t("olenP")}</p>
           <div className="flex flex-wrap gap-3">
             <Button href="https://useolen.com/">{t("olenCta")}</Button>
-            <Button href="https://useolen.com/demo/#rapport" variant="secondary">{t("olenCtaDemo")}</Button>
+            <Button href="https://useolen.com/demo/#rapport" variant="secondary-cobalt">{t("olenCtaDemo")}</Button>
           </div>
         </div>
       </section>

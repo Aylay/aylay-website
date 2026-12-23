@@ -9,6 +9,10 @@
   --color-coral: #FF5A4D;
   --color-saffron: #FFB200;
   --color-cloud: #F8F7F2;
+  --color-olen: #1C2230;
+  --color-skalp: #3E4A59;
+  --color-beavers: #14081F;
+  --color-beavers-violet: #8013BD;
 
   --font-display: var(--font-clash), system-ui, sans-serif;
   --font-sans: var(--font-general), system-ui, -apple-system, sans-serif;
