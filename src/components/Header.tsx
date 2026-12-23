@@ -11,19 +11,14 @@ export default function Header() {
   const pathname = usePathname(); // sans préfixe de locale, ex "/a-propos"
   const locale = useLocale();
   const { theme, toggle } = useTheme();
-  const [mounted, setMounted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  useEffect(() => {
+  // Ferme le menu à chaque changement de page (retour navigateur compris).
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setMenuOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
@@ -115,7 +110,7 @@ export default function Header() {
               title={t("ariaTheme")}
               className="bg-transparent border border-cloud/30 text-cloud w-7.5 h-7.5 rounded-[7px] cursor-pointer text-sm grid place-items-center transition-colors duration-140 hover:bg-cloud/10"
             >
-              {mounted ? (theme === "light" ? "☾" : "☀") : ""}
+              {theme && (theme === "light" ? "☾" : "☀")}
             </button>
 
             <button
