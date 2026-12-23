@@ -99,9 +99,6 @@ export default function Realisations({
             <MetricCard num="100/100" label={t("mLighthouseLbl")} tag={t("mLighthouseTag")} href={beavers(locale, "/sites-internet", "/websites")} />
           </div>
           <p className="font-mono text-[11px] text-faint mt-5.5 rv">{t("realBeaversNote")}</p>
-          <div className="mt-6 rv">
-            <Button href={cases}>{t("beaversCta")}</Button>
-          </div>
         </div>
       </section>
 
@@ -120,10 +117,6 @@ export default function Realisations({
               <div className="font-display font-bold text-[clamp(40px,7vw,72px)] text-saffron leading-none tracking-[-0.02em]">{t("jcStat2Num")}</div>
               <div className="font-mono text-[12px] text-cloud/82 mt-2 max-w-[30ch]">{t("jcStat2Lbl")}</div>
             </div>
-          </div>
-          <div className="flex flex-wrap gap-3 mt-7">
-            <Button href={beavers(locale, "/jeux-concours", "/brand-contests")}>{t("jcCtaOffer")}</Button>
-            <Button href={`${cases}/luxottica`} variant="secondary-cobalt">{t("jcCtaCase")}</Button>
           </div>
         </div>
       </section>
