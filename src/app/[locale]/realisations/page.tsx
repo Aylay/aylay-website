@@ -24,6 +24,19 @@ export async function generateMetadata({
   });
 }
 
+function Stack({ items }: { items: readonly (readonly [string, string])[] }) {
+  return (
+    <div className="build">
+      {items.map(([name, desc]) => (
+        <div key={name} className="border border-white/38 rounded-[10px] py-3.25 px-3.75">
+          <div className="font-mono text-[13px] font-bold text-white">{name}</div>
+          <div className="text-[13px] text-white/82 mt-0.5">{desc}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Realisations({
   params,
 }: {
@@ -36,13 +49,31 @@ export default function Realisations({
 
   const cases = beavers(locale, "/cas", "/case-studies");
 
-  const build = [
+  const skalpStack = [
     ["SvelteKit", t("buildStorefront")],
-    ["Strapi", t("buildCatalogue")],
+    ["Upstash", t("buildData")],
     ["Stripe", t("buildPayment")],
     ["Brevo", t("buildEmails")],
     ["SendCloud", t("buildShipping")],
     ["Vercel", t("buildHosting")],
+  ] as const;
+
+  const olenStack = [
+    ["SvelteKit", t("olenBuildApp")],
+    ["PostgreSQL", t("olenBuildData")],
+    ["Node.js", t("olenBuildChecks")],
+    ["Stripe", t("olenBuildBilling")],
+    ["Brevo", t("olenBuildEmails")],
+    ["Scalingo", t("olenBuildHosting")],
+  ] as const;
+
+  const rallyStack = [
+    ["Next.js", t("rallyBuildFront")],
+    ["TypeScript", t("rallyBuildEngine")],
+    ["API Gateway", t("rallyBuildWs")],
+    ["AWS Lambda", t("rallyBuildLogic")],
+    ["DynamoDB", t("rallyBuildState")],
+    ["Vercel", t("rallyBuildHosting")],
   ] as const;
 
   return (
@@ -78,7 +109,7 @@ export default function Realisations({
       <section className="bg-beavers-violet text-cloud">
         <div className="wrap py-[clamp(48px,8vw,88px)] rv">
           <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("realJcLabel")}</p>
-          <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] mb-4.5 max-w-[22ch]">{t("realJcH2")}</h2>
+          <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] leading-[1.1] mb-4.5 max-w-[22ch]">{t("realJcH2")}</h2>
           <p className="text-cloud/92 max-w-[62ch] mb-7.5">{t("realJcP")}</p>
           <div className="jc-stats">
             <div>
@@ -101,16 +132,9 @@ export default function Realisations({
       <section className="bg-skalp text-cloud">
         <div className="wrap py-[clamp(48px,8vw,88px)] rv">
           <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("realSkalpLabel")}</p>
-          <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] mb-4.5 max-w-[18ch]">{t("realSkalpH2")}</h2>
+          <SectionHeader number="02" title={t("realSkalpH2")} className="mb-4.5" numberClass="text-saffron" titleClass="leading-[1.1] max-w-[22ch]" />
           <p className="text-white/92 max-w-[62ch] mb-6.5">{t("realSkalpP")}</p>
-          <div className="build">
-            {build.map(([name, desc]) => (
-              <div key={name} className="border border-white/38 rounded-[10px] py-3.25 px-3.75">
-                <div className="font-mono text-[13px] font-bold text-white">{name}</div>
-                <div className="text-[13px] text-white/82 mt-0.5">{desc}</div>
-              </div>
-            ))}
-          </div>
+          <Stack items={skalpStack} />
           <div className="mt-7">
             <Button href="https://www.skalp.shop/">{t("skalpCta")}</Button>
           </div>
@@ -121,9 +145,10 @@ export default function Realisations({
       <section className="bg-olen text-cloud">
         <div className="wrap py-[clamp(48px,8vw,88px)] rv">
           <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("olenLabel")}</p>
-          <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] mb-4.5 max-w-[22ch]">{t("olenH")}</h2>
+          <SectionHeader number="03" title={t("olenH")} className="mb-4.5" numberClass="text-saffron" titleClass="leading-[1.1] max-w-[22ch]" />
           <p className="text-cloud/92 max-w-[62ch] mb-6.5">{t("olenP")}</p>
-          <div className="flex flex-wrap gap-3">
+          <Stack items={olenStack} />
+          <div className="flex flex-wrap gap-3 mt-7">
             <Button href="https://useolen.com/">{t("olenCta")}</Button>
             <Button href="https://useolen.com/demo/#rapport" variant="secondary-cobalt">{t("olenCtaDemo")}</Button>
           </div>
@@ -134,9 +159,12 @@ export default function Realisations({
       <section className="bg-cobalt text-cloud">
         <div className="wrap py-[clamp(48px,8vw,88px)] rv">
           <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("rallyLabel")}</p>
-          <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] mb-4.5 max-w-[18ch]">{t("rallyH")}</h2>
+          <SectionHeader number="04" title={t("rallyH")} className="mb-4.5" numberClass="text-saffron" titleClass="leading-[1.1] max-w-[22ch]" />
           <p className="text-cloud/92 max-w-[62ch] mb-6.5">{t("rallyP")}</p>
-          <Button href="/projets/rally">{t("rallyCta")}</Button>
+          <Stack items={rallyStack} />
+          <div className="mt-7">
+            <Button href="/projets/rally">{t("rallyCta")}</Button>
+          </div>
         </div>
       </section>
 

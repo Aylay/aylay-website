@@ -65,13 +65,13 @@ export default function Parcours({
             <span>React</span>
             <span>TypeScript</span>
             <span>Tailwind</span>
-            <span>Strapi</span>
             <span>Stripe</span>
             <span>Brevo</span>
             <span>Vercel</span>
           </div>
           <p className="font-mono text-[12px] text-cloud/60 mb-7.5">{t("stackAlso")}</p>
           <ol className="principles">
+            <li>{t("stackP0")}</li>
             <li>{t("stackP1")}</li>
             <li>{t("stackP2")}</li>
             <li>{t("stackP3")}</li>
