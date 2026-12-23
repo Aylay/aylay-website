@@ -116,7 +116,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
             aria-label={t("olenCardAria")}
             className="block h-full rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-ink"
           >
-            <ArticleCard tag="saas" year="2026" title="Olen" color="teal" cta={t("olenCardLink")}>
+            <ArticleCard tag="SaaS" year="2026" title="Olen" color="teal" cta={t("olenCardLink")}>
               {t("olenBody")}
             </ArticleCard>
           </a>
@@ -127,7 +127,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
             aria-label={t("rallyCardAria")}
             className="block h-full rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-ink"
           >
-            <ArticleCard tag={t("rallyCardTag")} year={t("rallyCardYear")} title="Rally" color="saffron" cta={t("rallyCardLink")}>
+            <ArticleCard tag={t("rallyCardTag")} year="2026" title="Rally" color="saffron" cta={t("rallyCardLink")}>
               {t("rallyCardBody")}
             </ArticleCard>
           </Link>

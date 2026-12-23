@@ -74,7 +74,7 @@ export default function RallyProject({
 
       {/* 01 Le produit */}
       <section className="pb-[clamp(52px,9vw,92px)] wrap">
-        <SectionHeader number="01" title={t("prodTitle")} className="mb-3.5" />
+        <SectionHeader number="01" title={t("prodTitle")} className="mb-3.5" numberClass="text-saffron-ink" />
         <p className="text-muted max-w-[62ch] mb-7.5 rv">{t("prodIntro")}</p>
         <div className="grid-5 rv">
           {features.map(([label, desc]) => (
@@ -117,7 +117,7 @@ export default function RallyProject({
 
       {/* 02 Statut */}
       <section className="py-[clamp(52px,9vw,92px)] wrap">
-        <SectionHeader number="02" title={t("statusTitle")} className="mb-3.5" />
+        <SectionHeader number="02" title={t("statusTitle")} className="mb-3.5" numberClass="text-saffron-ink" />
         <p className="text-muted max-w-[62ch] rv">{t("statusBody")}</p>
       </section>
 

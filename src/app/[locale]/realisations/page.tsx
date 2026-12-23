@@ -90,6 +90,7 @@ export default function Realisations({
       {/* 01 Beavers : chiffres publiés, liés aux fiches clients */}
       <section className="c-cobalt">
         <div className="wrap py-[clamp(52px,9vw,92px)]">
+          <p className="font-mono text-[11px] tracking-[.12em] text-(--c-ink) mb-2 rv">{t("realBeaversLabel")}</p>
           <SectionHeader number="01" title="Beavers" className="mb-3.5" numberClass="text-(--c-ink)" />
           <p className="text-muted max-w-[60ch] mb-7.5 rv">{t("realBeaversIntro")}</p>
 

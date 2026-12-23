@@ -6,6 +6,7 @@ import { useTranslations, useLocale } from "next-intl";
 import Button from "@/components/Button";
 import Horizon from "@/components/Horizon";
 import { buildMetadata } from "@/lib/seo";
+import { beavers } from "@/lib/beavers";
 import { nobreak } from "@/lib/nobreak";
 import padel from "@/assets/lucas-padel-skalp.webp";
 import portrait from "@/assets/lucas-portrait.jpg";
@@ -24,6 +25,11 @@ export async function generateMetadata({
     ogAlt: t("aboutTitle"),
   });
 }
+
+const bioLink = (href: string) =>
+  function BioLink(c: React.ReactNode) {
+    return <a href={href} target="_blank" rel="noopener" className="text-cobalt-ink underline underline-offset-4">{c}</a>;
+  };
 
 export default function About({
   params,
@@ -50,12 +56,12 @@ export default function About({
             <h1 className="font-display font-bold text-[clamp(42px,7.5vw,90px)] leading-[.92] tracking-tight mb-5.5">{t("aboutH1")}</h1>
             <p className="text-[clamp(16px,2.1vw,20px)] leading-[1.55] text-cloud/90 max-w-[46ch]">{t("aboutLede")}</p>
           </div>
-          <figure className="ab-hero-fig relative rounded-2xl overflow-hidden bg-teal-deep aspect-square w-full max-[820px]:max-w-85 max-[820px]:mx-auto rv">
+          <figure className="ab-hero-fig relative rounded-2xl overflow-hidden bg-teal-deep aspect-square w-full min-[480px]:max-[820px]:max-w-85 max-[820px]:mx-auto rv">
             <Image
               src={padel}
               alt={padelAlt}
               fill
-              sizes="(min-width: 820px) 50vw, 340px"
+              sizes="(min-width: 820px) 50vw, (min-width: 480px) 340px, 100vw"
               priority
               className="object-cover mix-blend-luminosity opacity-95"
             />
@@ -68,24 +74,23 @@ export default function About({
       <section className="py-[clamp(52px,9vw,96px)] wrap">
         <div className="grid grid-cols-[1.4fr_0.85fr] max-[820px]:grid-cols-1 gap-[clamp(28px,5vw,60px)] items-start rv">
           <div className="[&>p]:text-[17px] [&>p]:leading-[1.72] [&>p]:mb-4.5 [&>p]:max-w-[60ch] [&>p:last-child]:mb-0">
-            <p>{t("aboutP1")}</p>
+            <p>{t.rich("aboutP1", { beavers: bioLink(beavers(locale)) })}</p>
             <p>
               {nobreak(t.rich("aboutPSkalp", {
-                olen: (c) => (
-                  <a href="https://useolen.com/" target="_blank" rel="noopener" className="text-cobalt-ink underline underline-offset-4">{c}</a>
-                ),
+                skalp: bioLink("https://www.skalp.shop/"),
+                olen: bioLink("https://useolen.com/"),
               }))}
             </p>
             <p>{t("aboutP2")}</p>
             <p>{t("aboutP3")}</p>
           </div>
-          <figure className="ab-portrait relative border border-line rounded-[14px] overflow-hidden bg-card max-[820px]:max-w-85">
+          <figure className="ab-portrait relative border border-line rounded-[14px] overflow-hidden bg-card min-[480px]:max-[820px]:max-w-85">
             <div className="ab-duotone relative aspect-4/5 bg-teal-deep">
               <Image
                 src={portrait}
                 alt="Lucas Attali"
                 fill
-                sizes="(min-width: 820px) 35vw, 340px"
+                sizes="(min-width: 820px) 35vw, (min-width: 480px) 340px, 100vw"
                 className="object-cover mix-blend-luminosity opacity-95"
               />
             </div>
