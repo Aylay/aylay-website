@@ -76,10 +76,10 @@ export default function RallyProject({
       <section className="pb-[clamp(52px,9vw,92px)] wrap">
         <SectionHeader number="01" title={t("prodTitle")} className="mb-3.5" />
         <p className="text-muted max-w-[62ch] mb-7.5 rv">{t("prodIntro")}</p>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-3 rv">
+        <div className="grid-5 rv">
           {features.map(([label, desc]) => (
             <div key={label} className="border border-line rounded-[10px] py-3.5 px-4 bg-card">
-              <div className="font-mono text-[12px] font-bold text-cobalt-ink">{label}</div>
+              <div className="font-mono text-[12px] font-bold text-saffron-ink">{label}</div>
               <div className="text-[13px] text-muted mt-1">{desc}</div>
             </div>
           ))}
@@ -90,11 +90,11 @@ export default function RallyProject({
       <section className="bg-teal-deep text-cloud">
         <div className="wrap py-[clamp(48px,8vw,88px)] rv">
           <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("archLabel")}</p>
-          <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] mb-4.5 max-w-[18ch]">
+          <h2 className="font-display font-semibold text-[clamp(28px,5vw,48px)] tracking-[-0.02em] mb-4.5 max-w-[18ch]">
             {t("archTitle")}
           </h2>
           <p className="text-cloud/92 max-w-[64ch] mb-7.5">{t("archIntro")}</p>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3">
+          <div className="grid-7">
             {stack.map(([label, desc]) => (
               <div key={label} className="border border-cloud/30 rounded-[10px] py-3.25 px-3.75">
                 <div className="font-mono text-[13px] font-bold text-white">{label}</div>

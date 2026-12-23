@@ -45,11 +45,11 @@ export default function Parcours({
           <TimelineItem year={t("tlOlenYear")} tag={t("tlOlenTag")} name="Olen" role={t("tlOlenRole")} description={t("tlOlenDesc")} colorClass="c-teal" />
           <TimelineItem year={t("tlSkalpYear")} tag="e-commerce" name="Skalp" role={t("tlSkalpRole")} description={t("tlSkalpDesc")} colorClass="c-coral" />
           <TimelineItem year={t("tlBeaversYear")} tag={t("tlBeaversTag")} name="Beavers" role={t("tlBeaversRole")} description={t("tlBeaversDesc")} colorClass="c-cobalt" />
-          <TimelineItem year="2019 → 2022" tag={t("tlIndepTag")} name={t("tlIndepName")} role={t("tlIndepRole")} description={t("tlIndepDesc")} colorClass="c-teal" />
-          <TimelineItem year="2017 → 2019" tag={t("tlLiiiTag")} name="Liiiiife" role={t("tlLiiiRole")} description={t("tlLiiiDesc")} colorClass="c-teal" />
-          <TimelineItem year="2017" tag={t("tlIimTag")} name="IIM" role={t("tlIimRole")} description={t("tlIimDesc")} colorClass="c-saffron" />
-          <TimelineItem year="2014 → 2017" tag="production" name="Extreme Sensio" role={t("tlSensioRole")} description={t("tlSensioDesc")} colorClass="c-teal" />
-          <TimelineItem year="2014 → 2017" tag="side project" name="Connect Object" role={t("tlConnectRole")} description={t("tlConnectDesc")} colorClass="c-coral" />
+          <TimelineItem year="2019 → 2022" tag={t("tlIndepTag")} name={t("tlIndepName")} role={t("tlIndepRole")} description={t("tlIndepDesc")} colorClass="c-neutral" />
+          <TimelineItem year="2017 → 2019" tag={t("tlLiiiTag")} name="Liiiiife" role={t("tlLiiiRole")} description={t("tlLiiiDesc")} colorClass="c-neutral" />
+          <TimelineItem year="2017" tag={t("tlIimTag")} name="IIM" role={t("tlIimRole")} description={t("tlIimDesc")} colorClass="c-neutral" />
+          <TimelineItem year="2014 → 2017" tag="production" name="Extreme Sensio" role={t("tlSensioRole")} description={t("tlSensioDesc")} colorClass="c-neutral" />
+          <TimelineItem year="2014 → 2017" tag="side project" name="Connect Object" role={t("tlConnectRole")} description={t("tlConnectDesc")} colorClass="c-neutral" />
         </ol>
       </section>
 
@@ -57,7 +57,7 @@ export default function Parcours({
       <section className="bg-teal-deep text-cloud">
         <div className="wrap py-[clamp(48px,8vw,88px)] rv">
           <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("stackLabel")}</p>
-          <h2 className="font-display font-semibold text-[clamp(26px,4.4vw,42px)] tracking-[-0.02em] mb-6">{t("stackH2")}</h2>
+          <h2 className="font-display font-semibold text-[clamp(28px,5vw,48px)] tracking-[-0.02em] mb-6">{t("stackH2")}</h2>
           <div className="chips">
             <span>SvelteKit</span>
             <span>Svelte 5</span>

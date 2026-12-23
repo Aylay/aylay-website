@@ -63,7 +63,7 @@ export default function ContactForm() {
         </button>
         <p
           className={`text-[13px] font-mono ${
-            state.status === "ok" ? "text-teal" : state.status === "error" ? "text-coral" : ""
+            state.status === "ok" ? "text-teal-ink" : state.status === "error" ? "text-coral-ink" : ""
           }`}
           role="status"
           aria-live="polite"

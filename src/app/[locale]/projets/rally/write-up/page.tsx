@@ -47,7 +47,7 @@ export default function RallyWriteUp({
   const p = "text-[17px] leading-[1.72] mb-5";
   const h2 = "font-display font-semibold text-[clamp(23px,3.2vw,32px)] tracking-[-0.01em] mt-14 mb-4";
   const code = "font-mono text-[0.86em] bg-card border border-line rounded px-1.5 py-0.5";
-  const ul = "list-disc pl-5 space-y-2.5 mb-5 marker:text-saffron text-[17px] leading-[1.6]";
+  const ul = "list-disc pl-5 space-y-2.5 mb-5 marker:text-saffron-ink text-[17px] leading-[1.6]";
 
   return (
     <section className="wrap py-[clamp(56px,10vw,120px)]">
@@ -57,7 +57,7 @@ export default function RallyWriteUp({
           <span aria-hidden="true">←</span> Rally
         </Link>
 
-        <p className="font-mono text-[11px] tracking-[.14em] text-saffron mb-4">technical write-up</p>
+        <p className="font-mono text-[11px] tracking-[.14em] text-saffron-ink mb-4">technical write-up</p>
         <h1 className="font-display font-bold text-[clamp(30px,5.4vw,52px)] leading-[1.05] tracking-[-0.02em] mb-5">
           {TITLE}
         </h1>
@@ -78,10 +78,10 @@ export default function RallyWriteUp({
           Rally replays the 2019 FIBA World Cup bronze medal game (France vs Australia) as a live experience. Everyone who opens the page sees the exact same second of the match. You join with a nickname, you see who else is watching, you make predictions on key moments, and you climb a live leaderboard against other visitors and three CPU bots.
         </p>
         <p className={p}>
-          It looks like a classic client-server app. It isn&apos;t. The server never ticks a clock and never pushes the match forward. It steps in where trust matters: it decides which picks count and computes the leaderboard when a browser asks for it. Two design rules drive the whole system:
+          It looks like a classic client-server app. It isn’t. The server never ticks a clock and never pushes the match forward. It steps in where trust matters: it decides which picks count and computes the leaderboard when a browser asks for it. Two design rules drive the whole system:
         </p>
-        <ol className="list-decimal pl-5 space-y-2.5 mb-5 marker:text-saffron marker:font-mono text-[17px] leading-[1.6]">
-          <li><strong className="font-semibold">Derive, don&apos;t store.</strong> If a value can be computed from a fixed anchor, compute it. Never persist it.</li>
+        <ol className="list-decimal pl-5 space-y-2.5 mb-5 marker:text-saffron-ink marker:font-mono text-[17px] leading-[1.6]">
+          <li><strong className="font-semibold">Derive, don’t store.</strong> If a value can be computed from a fixed anchor, compute it. Never persist it.</li>
           <li><strong className="font-semibold">The server only stores what cannot be derived.</strong> Presence, nicknames and the picks of the current loop. Everything else is derived by the same engine, in the browser and in the Lambda.</li>
         </ol>
         <p className={p}>
@@ -98,7 +98,7 @@ export default function RallyWriteUp({
         <p className={p}>
           So there is no cursor. There is only one fixed timestamp in DynamoDB: <code className={code}>baseStartedAt</code>, the moment the very first loop started. Everything else is arithmetic:
         </p>
-        <pre className="bg-card border border-line rounded-xl p-5 overflow-x-auto my-7">
+        <pre tabIndex={0} className="bg-card border border-line rounded-xl p-5 overflow-x-auto my-7">
           <code className="font-mono text-[13px] leading-[1.75] whitespace-pre">{`cycleMs    = lastSequence × tickMs + pauseMs
 elapsed    = now − baseStartedAt
 cycleIndex = floor(elapsed / cycleMs)        // which loop are we on
@@ -108,18 +108,18 @@ sequence   = within < playMs
              : lastSequence                  // break between loops`}</code>
         </pre>
         <p className={p}>
-          The match &quot;runs&quot; 24/7 at zero cost, because it doesn&apos;t run at all: it&apos;s derived on demand. The loop wraps instantly, there&apos;s no drift, and there&apos;s nothing to crash.
+          The match &quot;runs&quot; 24/7 at zero cost, because it doesn’t run at all: it’s derived on demand. The loop wraps instantly, there’s no drift, and there’s nothing to crash.
         </p>
         <p className={p}>
-          Clients sync through a single public GET (a Lambda Function URL) that returns the anchor plus <code className={code}>serverNow</code>. The browser computes <code className={code}>offset = serverNow − Date.now()</code> once, then derives everything from <code className={code}>Date.now() + offset</code>. The client&apos;s <code className={code}>setInterval</code>&nbsp;doesn&apos;t own any state, it just repaints from the shared clock. I verified it the honest way: three browsers side by side, same sequence, every tick.
+          Clients sync through a single public GET (a Lambda Function URL) that returns the anchor plus <code className={code}>serverNow</code>. The browser computes <code className={code}>offset = serverNow − Date.now()</code> once, then derives everything from <code className={code}>Date.now() + offset</code>. The client’s <code className={code}>setInterval</code>&nbsp;doesn’t own any state, it just repaints from the shared clock. I verified it the honest way: three browsers side by side, same sequence, every tick.
         </p>
         <p className={p}>
-          One guardian Lambda runs hourly via EventBridge, with a single job: make sure the anchor exists (an idempotent conditional write). It&apos;s a safety net. If Rally ever moved to live games, that seam would become the match-transition logic.
+          One guardian Lambda runs hourly via EventBridge, with a single job: make sure the anchor exists (an idempotent conditional write). It’s a safety net. If Rally ever moved to live games, that seam would become the match-transition logic.
         </p>
 
         <h2 className={h2}>Problem #2: a multiplayer leaderboard without a game loop</h2>
         <p className={p}>
-          The signature feature: your picks and everyone else&apos;s feed one shared leaderboard. The reflex architecture is a game server that runs all the time, advances the match, scores every pick and broadcasts the standings.
+          The signature feature: your picks and everyone else’s feed one shared leaderboard. The reflex architecture is a game server that runs all the time, advances the match, scores every pick and broadcasts the standings.
         </p>
         <p className={p}>
           My first version went to the other extreme. The WebSocket layer was a pure relay and every browser computed the leaderboard on its own. It worked, but it trusted every browser to refuse late picks.
@@ -139,7 +139,7 @@ sequence   = within < playMs
           <strong className="font-semibold">Identity is the connection.</strong> When you send a pick, the server never trusts a name inside the message. It uses the nickname attached to your <code className={code}>connectionId</code>. You cannot pick as someone else, because you can only speak through your own socket. A random token kept in the tab gives you your nickname and picks back after a reload or a dropped connection. Only a hash of it reaches the database.
         </p>
         <p className={p}>
-          <strong className="font-semibold">Nickname uniqueness is an atomic lock.</strong> Two people claiming &quot;cobra&quot; in the same millisecond is a textbook race. I don&apos;t solve it in code, DynamoDB does: the <code className={code}>join</code> route claims the name with a single conditional write. Conditional writes on the same key are serialized by the database, so there are never two owners. The loser gets a <code className={code}>name_taken</code> message and picks another name. The claim is a lease: a player who drops keeps the name for five minutes, then it is free again.
+          <strong className="font-semibold">Nickname uniqueness is an atomic lock.</strong> Two people claiming &quot;cobra&quot; in the same millisecond is a textbook race. I don’t solve it in code, DynamoDB does: the <code className={code}>join</code> route claims the name with a single conditional write. Conditional writes on the same key are serialized by the database, so there are never two owners. The loser gets a <code className={code}>name_taken</code> message and picks another name. The claim is a lease: a player who drops keeps the name for five minutes, then it is free again.
         </p>
         <p className={p}>
           <strong className="font-semibold">Everything that touches shared rendering must be deterministic.</strong> This one bit me twice.
@@ -148,10 +148,10 @@ sequence   = within < playMs
           The CPU bots used to call <code className={code}>Math.random()</code>, which means every client saw different bots, and a shared leaderboard is impossible. The fix: seed a small PRNG (xmur3 → mulberry32, 32-bit integer ops only, so identical output on every JS engine) with <code className={code}>(cycleIndex, predictionId, botId)</code>. Same seed everywhere → same bot decisions everywhere, with zero communication. The bots still vary between loops, because the loop index is in the seed.
         </p>
         <p className={p}>
-          Then ranking. Ties share a rank (10, 10, 10 → ranks 1, 1, 1, then 4, standard competition ranking), and tied players are ordered by name. My first tiebreak used <code className={code}>localeCompare()</code>, which depends on the runtime&apos;s locale. Two clients in different locales could render the same standings in different orders. Deterministic means deterministic: I switched to plain code-unit comparison.
+          Then ranking. Ties share a rank (10, 10, 10 → ranks 1, 1, 1, then 4, standard competition ranking), and tied players are ordered by name. My first tiebreak used <code className={code}>localeCompare()</code>, which depends on the runtime’s locale. Two clients in different locales could render the same standings in different orders. Deterministic means deterministic: I switched to plain code-unit comparison.
         </p>
         <p className={p}>
-          The result is a leaderboard computed as a pure fold: <code className={code}>(loopIndex, sequence, stored picks, frozen event stream) → standings</code>. The server&apos;s clock settles one thing only: whether a pick arrived in time. Once picks are in, nobody&apos;s wall clock is an input.
+          The result is a leaderboard computed as a pure fold: <code className={code}>(loopIndex, sequence, stored picks, frozen event stream) → standings</code>. The server’s clock settles one thing only: whether a pick arrived in time. Once picks are in, nobody’s wall clock is an input.
         </p>
 
         <h2 className={h2}>Honest limits</h2>
@@ -162,7 +162,7 @@ sequence   = within < playMs
           Shared play is capped at 50 simultaneous connections, to stay within the free capacity of the database. Beyond that, visitors still see the synced match and play solo.
         </p>
         <p className={p}>
-          And it&apos;s a replay, labeled as such (<code className={code}>REPLAY · 2019 FIBA WORLD CUP · LOOP #n</code>). No fake &quot;live&quot;. The seed is the real play-by-play of the bronze final: 73 events, every point attributed, quarter scores verified against the official box score. Next comes a full redesign of the interface.
+          And it’s a replay, labeled as such (<code className={code}>REPLAY · 2019 FIBA WORLD CUP · LOOP #n</code>). No fake &quot;live&quot;. The seed is the real play-by-play of the bronze final: 73 events, every point attributed, quarter scores verified against the official box score. Next comes a full redesign of the interface.
         </p>
         <p className={p}>
           Also out of scope, permanently: real money. Rally is a fan-engagement game. No betting, ever.
@@ -173,11 +173,11 @@ sequence   = within < playMs
           <li><strong className="font-semibold">Frontend:</strong> Next.js (App Router), React, TypeScript. Deployed on Vercel.</li>
           <li><strong className="font-semibold">Engine:</strong> a framework-free TypeScript package (<code className={code}>@rally/engine</code>): event stream, state folds, prediction resolution, seeded bots, leaderboard. Pure functions, no I/O: the same code runs in the browser and in the WebSocket Lambda.</li>
           <li><strong className="font-semibold">Backend:</strong> AWS SAM, eu-west-3, Node 24 on arm64. Three Lambdas (state read, guardian, WebSocket) and four DynamoDB tables: the anchor, connections, nickname leases and the picks of each loop. API Gateway WebSocket routes written as raw ApiGatewayV2 resources.</li>
-          <li><strong className="font-semibold">Monthly bill:</strong> approximately zero. One item read on page load, one hourly guardian invocation, and WebSocket messages when people actually play. Derive-don&apos;t-store is also a pricing strategy.</li>
+          <li><strong className="font-semibold">Monthly bill:</strong> approximately zero. One item read on page load, one hourly guardian invocation, and WebSocket messages when people actually play. Derive-don’t-store is also a pricing strategy.</li>
         </ul>
 
         <p className="text-[17px] leading-[1.72] mt-10 mb-9">
-          If you&apos;re building fan engagement, second-screen experiences, or anything real-time in sports media, this is the kind of system I love designing.
+          If you’re building fan engagement, second-screen experiences, or anything real-time in sports media, this is the kind of system I love designing.
         </p>
 
         <div className="border-t border-line pt-6 flex flex-wrap gap-x-6 gap-y-3 font-mono text-[12px]">

@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import Button from "@/components/Button";
 import SectionHeader from "@/components/SectionHeader";
+import Horizon from "@/components/Horizon";
 import ArticleCard from "@/components/ArticleCard";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -62,11 +63,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
             <Button href="#contact">{t("ctaContact")}</Button>
             <Button href="/parcours" variant="secondary-cobalt">{t("ctaJourney")}</Button>
           </div>
-          <div className="border-t border-cloud/28 py-4 flex justify-between items-center relative font-mono text-[11px] text-cloud/90 tracking-[.02em]">
-            <span className="sail-dot" aria-hidden="true"></span>
-            <span>Roquebrune-sur-Argens, France · 43.5, 6.63</span>
-            <span>{t("pinSydney")} · -33.87, 151.21</span>
-          </div>
+          <Horizon />
         </div>
       </section>
 
@@ -83,8 +80,8 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
 
       {/* Ce que je fais */}
       <section className="py-[clamp(56px,10vw,104px)] wrap">
-        <SectionHeader number="01" title={t("whatTitle")} className="mb-11" />
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,270px),1fr))] gap-4">
+        <SectionHeader title={t("whatTitle")} className="mb-11" />
+        <div className="grid grid-cols-1 min-[640px]:grid-cols-2 gap-4">
           {/* Beavers : renvoie vers le site de l'agence */}
           <a
             href={beavers(locale)}
@@ -128,9 +125,9 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
           <Link
             href="/projets/rally"
             aria-label={t("rallyCardAria")}
-            className="block h-full rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt-ink"
+            className="block h-full rounded-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-ink"
           >
-            <ArticleCard tag={t("rallyCardTag")} year={t("rallyCardYear")} title="Rally" color="cobalt" cta={t("rallyCardLink")}>
+            <ArticleCard tag={t("rallyCardTag")} year={t("rallyCardYear")} title="Rally" color="saffron" cta={t("rallyCardLink")}>
               {t("rallyCardBody")}
             </ArticleCard>
           </Link>
@@ -141,7 +138,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
       <section className="bg-teal-deep text-cloud relative overflow-hidden">
         <div className="wrap py-[clamp(48px,8vw,96px)] relative rv">
           <div
-            className="static text-left mb-4.5 min-[721px]:absolute min-[721px]:top-[clamp(28px,5vw,44px)] min-[721px]:right-0 min-[721px]:text-right min-[721px]:mb-0 font-mono text-[11px] text-cloud/60 leading-[1.9]"
+            className="static text-left mb-4.5 min-[721px]:absolute min-[721px]:top-[clamp(28px,5vw,44px)] min-[721px]:right-[clamp(20px,5vw,64px)] min-[721px]:text-right min-[721px]:mb-0 font-mono text-[11px] text-cloud/60 leading-[1.9]"
             aria-hidden="true"
           >
             <b className="text-saffron font-normal">↗ -33.87, 151.21</b>
@@ -149,7 +146,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
             {t("pinSydney")}
           </div>
           <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-5">{t("nextLabel")}</p>
-          <h2 className="font-display font-semibold text-[clamp(30px,5.4vw,56px)] leading-[1.02] tracking-[-0.02em] max-w-[16ch] mb-5.5">
+          <h2 className="font-display font-semibold text-[clamp(30px,5.4vw,56px)] tracking-[-0.02em] max-w-[16ch] mb-5.5">
             {t("nextTitle", { low, high })}
           </h2>
           <p className="max-w-[54ch] text-cloud/82 text-[16px]">{t("nextBody")}</p>

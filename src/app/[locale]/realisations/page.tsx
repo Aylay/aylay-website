@@ -8,6 +8,7 @@ import SectionHeader from "@/components/SectionHeader";
 import MetricCard from "@/components/MetricCard";
 import { buildMetadata } from "@/lib/seo";
 import { beavers } from "@/lib/beavers";
+import { nobreak } from "@/lib/nobreak";
 
 export async function generateMetadata({
   params,
@@ -28,9 +29,9 @@ function Stack({ items }: { items: readonly (readonly [string, string])[] }) {
   return (
     <div className="build">
       {items.map(([name, desc]) => (
-        <div key={name} className="border border-white/38 rounded-[10px] py-3.25 px-3.75">
-          <div className="font-mono text-[13px] font-bold text-white">{name}</div>
-          <div className="text-[13px] text-white/82 mt-0.5">{desc}</div>
+        <div key={name} className="card-accent relative overflow-hidden border border-line bg-card rounded-[10px] pt-4.5 pb-3.25 px-3.75">
+          <div className="font-mono text-[13px] font-bold text-ink">{name}</div>
+          <div className="text-[13px] text-muted mt-0.5">{desc}</div>
         </div>
       ))}
     </div>
@@ -86,10 +87,10 @@ export default function Realisations({
         ledeClass="max-w-[54ch]"
       />
 
-      {/* 01 Beavers : bande à la couleur de l'agence, toujours sombre (data-theme), chiffres liés aux fiches clients */}
-      <section data-theme="dark" className="bg-beavers text-cloud" style={{ "--card": "#1D0F2B" } as React.CSSProperties}>
-        <div className="py-[clamp(52px,9vw,92px)] wrap">
-          <SectionHeader number="01" title="Beavers" className="mb-3.5" />
+      {/* 01 Beavers : chiffres publiés, liés aux fiches clients */}
+      <section className="c-cobalt">
+        <div className="wrap py-[clamp(52px,9vw,92px)]">
+          <SectionHeader number="01" title="Beavers" className="mb-3.5" numberClass="text-(--c-ink)" />
           <p className="text-muted max-w-[60ch] mb-7.5 rv">{t("realBeaversIntro")}</p>
 
           <div className="metrics rv">
@@ -99,17 +100,17 @@ export default function Realisations({
             <MetricCard num="100/100" label={t("mLighthouseLbl")} tag={t("mLighthouseTag")} href={beavers(locale, "/sites-internet", "/websites")} />
           </div>
           <p className="font-mono text-[11px] text-faint mt-5.5 rv">{t("realBeaversNote")}</p>
-          <div className="mt-6 rv">
+          <div className="mt-7 rv">
             <Button href={cases}>{t("beaversCta")}</Button>
           </div>
         </div>
       </section>
 
-      {/* Jeux-concours : bande au violet de Beavers */}
-      <section className="bg-beavers-violet text-cloud">
-        <div className="wrap py-[clamp(48px,8vw,88px)] rv">
-          <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("realJcLabel")}</p>
-          <h2 className="font-display font-semibold text-[clamp(26px,4.6vw,46px)] tracking-[-0.02em] leading-[1.1] mb-4.5 max-w-[22ch]">{t("realJcH2")}</h2>
+      {/* Jeux-concours : seule bande pleine de la page, au cobalt de Beavers */}
+      <section className="bg-cobalt text-cloud">
+        <div className="wrap py-[clamp(52px,9vw,92px)] rv">
+          <p className="font-mono text-[11px] tracking-[.12em] text-cloud mb-2">{t("realJcLabel")}</p>
+          <h2 className="font-display font-semibold text-[clamp(28px,5vw,48px)] tracking-[-0.02em] mb-4.5 max-w-[22ch]">{t("realJcH2")}</h2>
           <p className="text-cloud/92 max-w-[62ch] mb-7.5">{t("realJcP")}</p>
           <div className="jc-stats">
             <div>
@@ -128,49 +129,49 @@ export default function Realisations({
         </div>
       </section>
 
-      {/* Skalp : bande à la couleur de la marque */}
-      <section className="bg-skalp text-cloud">
-        <div className="wrap py-[clamp(48px,8vw,88px)] rv">
-          <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("realSkalpLabel")}</p>
-          <SectionHeader number="02" title={t("realSkalpH2")} className="mb-4.5" numberClass="text-saffron" titleClass="leading-[1.1] max-w-[22ch]" />
-          <p className="text-white/92 max-w-[62ch] mb-6.5">{t("realSkalpP")}</p>
+      {/* 02 Skalp */}
+      <section className="c-coral border-t border-line">
+        <div className="wrap py-[clamp(52px,9vw,92px)] rv">
+          <p className="font-mono text-[11px] tracking-[.12em] text-(--c-ink) mb-2">{t("realSkalpLabel")}</p>
+          <SectionHeader number="02" title={t("realSkalpH2")} className="mb-4.5" numberClass="text-(--c-ink)" titleClass="max-w-[22ch]" />
+          <p className="text-muted max-w-[62ch] mb-6.5">{nobreak(t("realSkalpP"))}</p>
           <Stack items={skalpStack} />
-          <div className="mt-7">
+          <div className="flex flex-wrap gap-3 mt-7">
             <Button href="https://www.skalp.shop/">{t("skalpCta")}</Button>
           </div>
         </div>
       </section>
 
-      {/* Olen : bande à la couleur du produit */}
-      <section className="bg-olen text-cloud">
-        <div className="wrap py-[clamp(48px,8vw,88px)] rv">
-          <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("olenLabel")}</p>
-          <SectionHeader number="03" title={t("olenH")} className="mb-4.5" numberClass="text-saffron" titleClass="leading-[1.1] max-w-[22ch]" />
-          <p className="text-cloud/92 max-w-[62ch] mb-6.5">{t("olenP")}</p>
+      {/* 03 Olen */}
+      <section className="c-teal border-t border-line">
+        <div className="wrap py-[clamp(52px,9vw,92px)] rv">
+          <p className="font-mono text-[11px] tracking-[.12em] text-(--c-ink) mb-2">{t("olenLabel")}</p>
+          <SectionHeader number="03" title={t("olenH")} className="mb-4.5" numberClass="text-(--c-ink)" titleClass="max-w-[22ch]" />
+          <p className="text-muted max-w-[62ch] mb-6.5">{nobreak(t("olenP"))}</p>
           <Stack items={olenStack} />
           <div className="flex flex-wrap gap-3 mt-7">
             <Button href="https://useolen.com/">{t("olenCta")}</Button>
-            <Button href="https://useolen.com/demo/#rapport" variant="secondary-cobalt">{t("olenCtaDemo")}</Button>
+            <Button href="https://useolen.com/demo/#rapport" variant="secondary">{t("olenCtaDemo")}</Button>
           </div>
         </div>
       </section>
 
-      {/* Rally : bande cobalt, renvoie vers la fiche projet */}
-      <section className="bg-cobalt text-cloud">
-        <div className="wrap py-[clamp(48px,8vw,88px)] rv">
-          <p className="font-mono text-[11px] tracking-[.12em] text-saffron mb-2">{t("rallyLabel")}</p>
-          <SectionHeader number="04" title={t("rallyH")} className="mb-4.5" numberClass="text-saffron" titleClass="leading-[1.1] max-w-[22ch]" />
-          <p className="text-cloud/92 max-w-[62ch] mb-6.5">{t("rallyP")}</p>
+      {/* 04 Rally */}
+      <section className="c-saffron border-t border-line">
+        <div className="wrap py-[clamp(52px,9vw,92px)] rv">
+          <p className="font-mono text-[11px] tracking-[.12em] text-(--c-ink) mb-2">{t("rallyLabel")}</p>
+          <SectionHeader number="04" title={t("rallyH")} className="mb-4.5" numberClass="text-(--c-ink)" titleClass="max-w-[22ch]" />
+          <p className="text-muted max-w-[62ch] mb-6.5">{nobreak(t("rallyP"))}</p>
           <Stack items={rallyStack} />
-          <div className="mt-7">
+          <div className="flex flex-wrap gap-3 mt-7">
             <Button href="/projets/rally">{t("rallyCta")}</Button>
           </div>
         </div>
       </section>
 
       {/* CTAs */}
-      <section className="py-[clamp(52px,9vw,92px)] wrap">
-        <div className="flex flex-wrap gap-3 rv">
+      <section className="border-t border-line">
+        <div className="wrap py-[clamp(52px,9vw,92px)] flex flex-wrap gap-3 rv">
           <Button href="#contact">{tHome("ctaContact")}</Button>
           <Button href="/parcours" variant="secondary">{tHome("ctaJourney")}</Button>
         </div>

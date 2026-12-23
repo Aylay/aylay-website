@@ -1,3 +1,5 @@
+import { nobreak } from "@/lib/nobreak";
+
 export default function TimelineItem({
   year,
   tag,
@@ -21,7 +23,7 @@ export default function TimelineItem({
       </div>
       <h3 className="font-display font-semibold text-[23px] tracking-[-0.01em] inline">{name}</h3>
       <span className="block mt-0.5 mb-2 font-medium text-[15px] text-muted">{role}</span>
-      <p className="text-[15px] leading-[1.6] text-muted max-w-[64ch]">{description}</p>
+      <p className="text-[15px] leading-[1.6] text-muted max-w-[64ch]">{nobreak(description)}</p>
     </li>
   );
 }

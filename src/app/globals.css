@@ -9,10 +9,6 @@
   --color-coral: #FF5A4D;
   --color-saffron: #FFB200;
   --color-cloud: #F8F7F2;
-  --color-olen: #1C2230;
-  --color-skalp: #3E4A59;
-  --color-beavers: #14081F;
-  --color-beavers-violet: #8013BD;
 
   --font-display: var(--font-clash), system-ui, sans-serif;
   --font-sans: var(--font-general), system-ui, -apple-system, sans-serif;
@@ -27,6 +23,7 @@
   --muted: #56564E;
   --faint: #5E5D53;
   --coral-ink: #B8332A;
+  --saffron-ink: #8A5A00;
   --teal-ink: #0A6E5F;
   --cobalt-ink: #1F3DE6;
   --line: rgba(16, 19, 26, .12);
@@ -44,6 +41,7 @@
   --muted: #A2A198;
   --faint: #8E8D82;
   --coral-ink: #FF6F63;
+  --saffron-ink: #FFB200;
   --teal-ink: #1BBBA1;
   --cobalt-ink: #6E86FF;
   --line: rgba(244, 242, 236, .12);
@@ -60,6 +58,7 @@
   --color-line: var(--line);
   --color-line-2: var(--line-2);
   --color-coral-ink: var(--coral-ink);
+  --color-saffron-ink: var(--saffron-ink);
   --color-teal-ink: var(--teal-ink);
   --color-cobalt-ink: var(--cobalt-ink);
 }
@@ -76,6 +75,10 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   transition: background var(--d2) var(--ease), color var(--d2) var(--ease);
+}
+@layer base {
+  h1, h2, h3 { text-wrap: balance; }
+  h2 { line-height: 1.1; }
 }
 ::selection { background: var(--color-saffron); color: var(--color-cobalt-deep); }
 :focus-visible { outline: 2.5px solid var(--color-saffron); outline-offset: 3px; border-radius: 2px; }
@@ -111,7 +114,7 @@ body {
 /* ===== Menu mobile ===== */
 .mobile-menu { display: none; }
 @media (max-width: 720px) {
-  .mobile-menu { display: flex; flex-direction: column; position: fixed; left: 0; right: 0; top: 60px; z-index: 39; background: var(--color-cobalt); border-top: 1px solid rgba(248, 247, 242, .18); padding: 6px clamp(20px, 5vw, 64px) 22px; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .24s, transform .24s; }
+  .mobile-menu { display: flex; flex-direction: column; position: fixed; left: 0; right: 0; top: 60px; height: calc(100dvh - 60px); overflow-y: auto; z-index: 39; background: var(--color-cobalt); border-top: 1px solid rgba(248, 247, 242, .18); padding: 6px clamp(20px, 5vw, 64px) 22px; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .24s, transform .24s; }
   .mobile-menu.open { opacity: 1; transform: none; pointer-events: auto; }
 }
 
@@ -132,6 +135,9 @@ body {
   background: linear-gradient(160deg, rgba(31, 61, 230, .12), rgba(6, 64, 58, .45));
   pointer-events: none;
 }
+/* Fond blanc du portrait : le multiply le ramène dans le sarcelle de la photo padel */
+.ab-duotone { isolation: isolate; }
+.ab-duotone::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(31, 61, 230, .12), rgba(6, 64, 58, .45)), #7DB0A6; mix-blend-mode: multiply; pointer-events: none; }
 .ab-portrait::before {
   content: "";
   position: absolute;
@@ -147,11 +153,14 @@ body {
   margin-bottom: 30px;
 }
 
-/* ===== Page Parcours ===== */
+/* ===== Couleur par projet : cobalt = Beavers, coral = Skalp, teal = Olen, saffron = Rally ===== */
 .c-cobalt  { --c: var(--color-cobalt);  --c-ink: var(--cobalt-ink); }
 .c-teal    { --c: var(--color-teal);    --c-ink: var(--teal-ink); }
 .c-coral   { --c: var(--color-coral);   --c-ink: var(--coral-ink); }
-.c-saffron { --c: var(--color-saffron); --c-ink: var(--color-saffron); }
+.c-saffron { --c: var(--color-saffron); --c-ink: var(--saffron-ink); }
+.c-neutral { --c: var(--faint);         --c-ink: var(--faint); }
+
+/* ===== Page Parcours ===== */
 
 .tl { list-style: none; position: relative; padding-left: 30px; }
 .tl::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
@@ -163,13 +172,30 @@ body {
 .chips span { font-family: var(--font-mono); font-size: 13px; padding: 7px 13px; border: 1px solid rgba(248, 247, 242, .26); border-radius: 8px; color: var(--color-cloud); }
 
 .principles { list-style: none; display: grid; gap: 11px; max-width: 62ch; }
-.principles li { position: relative; padding-left: 22px; color: rgba(248, 247, 242, .92); font-size: 16px; }
-.principles li::before { content: "\2192"; position: absolute; left: 0; color: var(--color-saffron); font-family: var(--font-mono); }
+.principles li { display: flex; gap: 12px; color: rgba(248, 247, 242, .92); font-size: 16px; }
+.principles li::before { content: "\2192"; flex: none; color: var(--color-saffron); font-family: var(--font-mono); }
 
 .fc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); }
 @media (max-width: 820px) { .fc-grid { grid-template-columns: 1fr; } }
 
+/* ===== Page Rally : 5 cartes en 3 + 2, 7 cartes en 4 + 3 ===== */
+.grid-5, .grid-7 { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+.grid-5 > :last-child, .grid-7 > :last-child { grid-column: span 2; }
+@media (max-width: 560px) {
+  .grid-5, .grid-7 { grid-template-columns: 1fr; }
+  .grid-5 > :last-child, .grid-7 > :last-child { grid-column: auto; }
+}
+@media (min-width: 900px) {
+  .grid-5 { grid-template-columns: repeat(6, 1fr); }
+  .grid-5 > * { grid-column: span 2; }
+  .grid-5 > :nth-child(n + 4) { grid-column: span 3; }
+  .grid-7 { grid-template-columns: repeat(12, 1fr); }
+  .grid-7 > * { grid-column: span 3; }
+  .grid-7 > :nth-child(n + 5) { grid-column: span 4; }
+}
+
 /* ===== Page Réalisations ===== */
 .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 14px; }
-.build { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; max-width: 880px; }
+.build { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 720px) { .build { grid-template-columns: repeat(2, 1fr); } }
 .jc-stats { display: flex; gap: clamp(30px, 6vw, 72px); flex-wrap: wrap; }

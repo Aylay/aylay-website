@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useTheme } from "./theme";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -12,6 +12,8 @@ export default function Header() {
   const locale = useLocale();
   const { theme, toggle } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
 
   // Ferme le menu à chaque changement de page (retour navigateur compris).
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -21,19 +23,27 @@ export default function Header() {
   }
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    if (!menuOpen) return;
+    // Menu ouvert : scroll bloqué, page inerte (le focus reste dans l'en-tête et le menu).
+    const page = document.querySelectorAll<HTMLElement>("main, footer, .skip");
+    document.body.style.overflow = "hidden";
+    page.forEach((el) => { el.inert = true; });
+    menuRef.current?.querySelector("a")?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      burgerRef.current?.focus();
+    };
+    const desktop = window.matchMedia("(min-width: 721px)");
+    const onDesktop = () => setMenuOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-  
-  useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    desktop.addEventListener("change", onDesktop);
     return () => {
       document.body.style.overflow = "";
+      page.forEach((el) => { el.inert = false; });
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
     };
   }, [menuOpen]);
 
@@ -114,6 +124,7 @@ export default function Header() {
             </button>
 
             <button
+              ref={burgerRef}
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={t("ariaNav")}
@@ -129,6 +140,7 @@ export default function Header() {
 
       {/* Menu mobile : hors du <header>, positionné en fixed via .mobile-menu */}
       <nav
+        ref={menuRef}
         className={`mobile-menu ${menuOpen ? "open" : ""}`}
         id="mobile-menu"
         aria-label={t("ariaNav")}

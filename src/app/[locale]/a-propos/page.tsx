@@ -4,7 +4,9 @@ import Image from "next/image";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { useTranslations, useLocale } from "next-intl";
 import Button from "@/components/Button";
+import Horizon from "@/components/Horizon";
 import { buildMetadata } from "@/lib/seo";
+import { nobreak } from "@/lib/nobreak";
 import padel from "@/assets/lucas-padel-skalp.webp";
 import portrait from "@/assets/lucas-portrait.jpg";
 
@@ -48,7 +50,7 @@ export default function About({
             <h1 className="font-display font-bold text-[clamp(42px,7.5vw,90px)] leading-[.92] tracking-tight mb-5.5">{t("aboutH1")}</h1>
             <p className="text-[clamp(16px,2.1vw,20px)] leading-[1.55] text-cloud/90 max-w-[46ch]">{t("aboutLede")}</p>
           </div>
-          <figure className="ab-hero-fig relative rounded-2xl overflow-hidden bg-teal-deep aspect-square max-[820px]:max-w-85 max-[820px]:mx-auto rv">
+          <figure className="ab-hero-fig relative rounded-2xl overflow-hidden bg-teal-deep aspect-square w-full max-[820px]:max-w-85 max-[820px]:mx-auto rv">
             <Image
               src={padel}
               alt={padelAlt}
@@ -68,23 +70,23 @@ export default function About({
           <div className="[&>p]:text-[17px] [&>p]:leading-[1.72] [&>p]:mb-4.5 [&>p]:max-w-[60ch] [&>p:last-child]:mb-0">
             <p>{t("aboutP1")}</p>
             <p>
-              {t.rich("aboutPSkalp", {
+              {nobreak(t.rich("aboutPSkalp", {
                 olen: (c) => (
                   <a href="https://useolen.com/" target="_blank" rel="noopener" className="text-cobalt-ink underline underline-offset-4">{c}</a>
                 ),
-              })}
+              }))}
             </p>
             <p>{t("aboutP2")}</p>
             <p>{t("aboutP3")}</p>
           </div>
           <figure className="ab-portrait relative border border-line rounded-[14px] overflow-hidden bg-card max-[820px]:max-w-85">
-            <div className="relative aspect-4/5">
+            <div className="ab-duotone relative aspect-4/5 bg-teal-deep">
               <Image
                 src={portrait}
                 alt="Lucas Attali"
                 fill
                 sizes="(min-width: 820px) 35vw, 340px"
-                className="object-cover"
+                className="object-cover mix-blend-luminosity opacity-95"
               />
             </div>
             <figcaption className="font-mono text-[11px] text-faint px-3.5 py-2.5">Lucas Attali</figcaption>
@@ -110,10 +112,7 @@ export default function About({
               </div>
             ))}
           </dl>
-          <div className="border-t border-cloud/28 pt-4 flex justify-between font-mono text-[11px] text-cloud/62">
-            <span>Roquebrune-sur-Argens, France · 43.5, 6.63</span>
-            <span>{tHome("pinSydney")} · -33.87, 151.21</span>
-          </div>
+          <Horizon className="pt-4" />
         </div>
       </section>
 
