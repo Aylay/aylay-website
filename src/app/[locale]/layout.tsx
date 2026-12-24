@@ -2,7 +2,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { clash, general, spaceMono } from "../fonts";
+import "../fonts";
 import Reveal from "@/components/Reveal";
 import { Providers } from "@/components/providers";
 import Header from "@/components/Header";
@@ -72,7 +72,6 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${clash.variable} ${general.variable} ${spaceMono.variable}`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >

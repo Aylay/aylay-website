@@ -64,7 +64,7 @@ export default function About({
           <div className="rv">
             <span className="block font-mono text-[11px] tracking-[.02em] text-cloud/90 mb-4.5">{t("aboutEyebrow")}</span>
             <h1 className="font-display font-bold text-[clamp(42px,7.5vw,90px)] leading-[.92] tracking-tight mb-5.5">{t("aboutH1")}</h1>
-            <p className="text-[clamp(16px,2.1vw,20px)] leading-[1.55] text-cloud/90 max-w-[46ch]">{t("aboutLede")}</p>
+            <p className="text-[clamp(16px,2.1vw,20px)] leading-[1.55] text-cloud/90 max-w-[calc(46*var(--ch-sans))]">{t("aboutLede")}</p>
           </div>
           <figure className="ab-hero-fig relative rounded-2xl overflow-hidden bg-teal-deep aspect-square w-full min-[480px]:max-[820px]:max-w-85 max-[820px]:mx-auto rv">
             <Image
@@ -83,7 +83,7 @@ export default function About({
       {/* Bio : texte gauche, portrait droite */}
       <section className="py-[clamp(52px,9vw,96px)] wrap">
         <div className="grid grid-cols-[1.4fr_0.85fr] max-[820px]:grid-cols-1 gap-[clamp(28px,5vw,60px)] items-start rv">
-          <div className="[&>p]:text-[17px] [&>p]:leading-[1.72] [&>p]:mb-4.5 [&>p]:max-w-[60ch] [&>p:last-child]:mb-0">
+          <div className="[&>p]:text-[17px] [&>p]:leading-[1.72] [&>p]:mb-4.5 [&>p]:max-w-[calc(60*var(--ch-sans))] [&>p:last-child]:mb-0">
             <p>{t.rich("aboutP1", { beavers: bioLink(beavers(locale)) })}</p>
             <p>
               {nobreak(t.rich("aboutPSkalp", {

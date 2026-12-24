@@ -70,7 +70,7 @@ export default function RallyWriteUp({
     <section className="wrap py-[clamp(56px,10vw,120px)]">
       <JsonLd data={ARTICLE_LD} />
       <JsonLd data={breadcrumb("en", [["Lucas Attali", ""], ["Work", "/realisations"], ["Rally", "/projets/rally"], ["Technical write-up", "/projets/rally/write-up"]])} />
-      <article className="max-w-[70ch] mx-auto" lang="en">
+      <article className="max-w-[calc(70*var(--ch-sans))] mx-auto" lang="en">
         <Link href="/projets/rally" locale="en" className="inline-flex items-center gap-1.5 font-mono text-[12px] text-cobalt-ink mb-9 hover:gap-2.5 transition-[gap]"
         >
           <span aria-hidden="true">←</span> Rally
@@ -80,7 +80,7 @@ export default function RallyWriteUp({
         <h1 className="font-display font-bold text-[clamp(30px,5.4vw,52px)] leading-[1.05] tracking-[-0.02em] mb-5">
           {TITLE}
         </h1>
-        <p className="text-[clamp(17px,2.4vw,21px)] leading-[1.5] text-muted mb-6 max-w-[62ch]">
+        <p className="text-[clamp(17px,2.4vw,21px)] leading-[1.5] text-muted mb-6 max-w-[calc(62*var(--ch-sans))]">
           A match companion built with React, TypeScript and AWS, where every client derives the same clock and the server settles which picks count.
         </p>
         <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[12px] mb-12">

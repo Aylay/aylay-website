@@ -26,7 +26,7 @@ export default function Confidentialite({
   const f = useTranslations("footer");
 
   return (
-    <section className="py-[clamp(56px,10vw,104px)] pt-[clamp(80px,12vw,140px)] wrap [&_h2]:font-display [&_h2]:font-semibold [&_h2]:text-[20px] [&_h2]:mt-8.5 [&_h2]:mb-3.5 [&_p]:text-muted [&_p]:max-w-[64ch] [&_p]:mb-2">
+    <section className="py-[clamp(56px,10vw,104px)] pt-[clamp(80px,12vw,140px)] wrap [&_h2]:font-display [&_h2]:font-semibold [&_h2]:text-[20px] [&_h2]:mt-8.5 [&_h2]:mb-3.5 [&_p]:text-muted [&_p]:max-w-[calc(64*var(--ch-sans))] [&_p]:mb-2">
       <div className="flex items-baseline gap-3.5 mb-11">
         <span className="font-mono text-[clamp(22px,3.4vw,34px)] text-coral-ink font-bold">§</span>
         <h1 className="font-display font-semibold text-[clamp(30px,5.2vw,52px)] tracking-[-0.02em] leading-none">{f("privacy")}</h1>

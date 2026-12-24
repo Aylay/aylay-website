@@ -2,8 +2,8 @@ export default function PageHero({
   eyebrow,
   title,
   lede,
-  titleClass = "max-w-[14ch]",
-  ledeClass = "max-w-[52ch]",
+  titleClass = "max-w-[calc(14*var(--ch-clash-bold))]",
+  ledeClass = "max-w-[calc(52*var(--ch-sans))]",
 }: {
   eyebrow: string;
   title: string;

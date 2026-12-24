@@ -10,6 +10,7 @@ import { getTranslations } from "next-intl/server";
 import { buildMetadata } from "@/lib/seo";
 import { beavers } from "@/lib/beavers";
 import { Link } from "@/i18n/navigation";
+import "./font-home";
 
 export async function generateMetadata({
   params,
@@ -52,10 +53,10 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
           <h1 className="font-display font-bold text-[clamp(56px,15vw,150px)] leading-[.9] tracking-tight mb-7.5 rv">
             Lucas Attali
           </h1>
-          <p className="font-display font-semibold text-[clamp(22px,4.6vw,40px)] leading-[1.12] tracking-[-0.015em] max-w-[18ch] mb-9 rv">
+          <p className="font-display font-semibold text-[clamp(22px,4.6vw,40px)] leading-[1.12] tracking-[-0.015em] max-w-[calc(18*var(--ch-clash))] mb-9 rv">
             {t.rich("heroLede", { mark: (c) => <span className="mark">{c}</span> })}
           </p>
-          <blockquote className="border-l-[3px] border-saffron pl-4.5 max-w-[46ch] mb-10 rv">
+          <blockquote className="border-l-[3px] border-saffron pl-4.5 max-w-[calc(46*var(--ch-sans))] mb-10 rv">
             <p className="text-[clamp(15px,2.1vw,18px)] leading-normal text-cloud/86">{t("quoteText")}</p>
             <cite className="block not-italic font-mono text-[11px] text-cloud/80 mt-2">{t("quoteAuthor")}</cite>
           </blockquote>

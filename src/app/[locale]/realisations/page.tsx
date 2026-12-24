@@ -83,8 +83,8 @@ export default function Realisations({
         eyebrow={t("realEyebrow")}
         title={t("realH1")}
         lede={t("realLede")}
-        titleClass="max-w-[13ch]"
-        ledeClass="max-w-[54ch]"
+        titleClass="max-w-[calc(13*var(--ch-clash-bold))]"
+        ledeClass="max-w-[calc(54*var(--ch-sans))]"
       />
 
       {/* 01 Beavers : chiffres publiés, liés aux fiches clients */}
@@ -92,7 +92,7 @@ export default function Realisations({
         <div className="wrap py-[clamp(52px,9vw,92px)]">
           <p className="font-mono text-[11px] tracking-[.12em] text-(--c-ink) mb-2 rv">{t("realBeaversLabel")}</p>
           <SectionHeader number="01" title="Beavers" className="mb-3.5" numberClass="text-(--c-ink)" />
-          <p className="text-muted max-w-[60ch] mb-7.5 rv">{t("realBeaversIntro")}</p>
+          <p className="text-muted max-w-[calc(60*var(--ch-sans))] mb-7.5 rv">{t("realBeaversIntro")}</p>
 
           <div className="metrics rv">
             <MetricCard num="×14" label={t("mKeuneLbl")} tag={t("mKeuneTag")} href={`${cases}/keune`} />

@@ -63,8 +63,8 @@ export default function RallyProject({
         eyebrow={t("eyebrow")}
         title="Rally"
         lede={t("lede")}
-        titleClass="max-w-[8ch]"
-        ledeClass="max-w-[60ch]"
+        titleClass="max-w-[calc(8*var(--ch-clash-bold))]"
+        ledeClass="max-w-[calc(60*var(--ch-sans))]"
       />
 
       {/* CTA démo (haut) */}

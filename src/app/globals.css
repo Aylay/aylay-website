@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* ===== Polices de secours : même place que les vraies, pour que le texte ne bouge pas à leur arrivée.
+   size-adjust : réglé sur les textes du site pour garder les mêmes retours à la ligne, de 360 à 1920 px. ===== */
+@font-face { font-family: "Clash Display Fallback"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 103.7%; ascent-override: 85.82%; descent-override: 24.11%; line-gap-override: 8.68%; }
+@font-face { font-family: "Clash Display Fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 105.88%; ascent-override: 84.05%; descent-override: 23.61%; line-gap-override: 8.5%; }
+@font-face { font-family: "General Sans Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"); size-adjust: 100.2%; ascent-override: 100.8%; descent-override: 23.95%; line-gap-override: 9.98%; unicode-range: U+0-218F; }
+@font-face { font-family: "General Sans Fallback"; font-weight: 500; src: local("Arial"), local("ArialMT"); size-adjust: 105.4%; ascent-override: 95.83%; descent-override: 22.77%; line-gap-override: 9.49%; unicode-range: U+0-218F; }
+@font-face { font-family: "General Sans Fallback"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 100.4%; ascent-override: 100.6%; descent-override: 23.9%; line-gap-override: 9.96%; unicode-range: U+0-218F; }
+@font-face { font-family: "Space Mono Fallback"; font-weight: 400; src: local("Courier New"), local("CourierNewPSMT"); size-adjust: 102%; ascent-override: 106.2%; descent-override: 32.18%; line-gap-override: 0%; unicode-range: U+0-218F; }
+@font-face { font-family: "Space Mono Fallback"; font-weight: 700; src: local("Courier New Bold"), local("CourierNewPS-BoldMT"); size-adjust: 102%; ascent-override: 109.8%; descent-override: 35.4%; line-gap-override: 0%; unicode-range: U+0-218F; }
+/* Flèches et symboles absents de nos polices : toujours dessinés par Arial, à ces tailles. */
+@font-face { font-family: "General Sans Symbols"; src: local("Arial"); size-adjust: 101.11%; ascent-override: 99.89%; descent-override: 23.74%; line-gap-override: 9.89%; }
+@font-face { font-family: "Space Mono Symbols"; src: local("Arial"); size-adjust: 134.08%; ascent-override: 80.88%; descent-override: 24.51%; line-gap-override: 0%; }
+
 /* ===== Brand colours (static, identical in both themes) ===== */
 @theme {
   --color-cobalt: #1F3DE6;
@@ -10,12 +23,19 @@
   --color-saffron: #FFB200;
   --color-cloud: #F8F7F2;
 
-  --font-display: var(--font-clash), system-ui, sans-serif;
-  --font-sans: var(--font-general), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+  --font-display: "Clash Display", "Clash Display Fallback", system-ui, sans-serif;
+  --font-sans: "General Sans", "General Sans Fallback", "General Sans Symbols", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", "Space Mono Fallback", "Space Mono Symbols", ui-monospace, monospace;
 }
 
 /* ===== Theme-aware surfaces & text ===== */
+/* Largeur d’un « ch » dans chaque police, en em : contrairement à ch, ne change pas avec la police de secours. */
+:root {
+  --ch-sans: .582em;
+  --ch-clash: .719em;
+  --ch-clash-bold: .733em;
+}
+
 :root {
   --paper: #F4F2EC;
   --card: #FBFAF6;
