@@ -15,7 +15,7 @@ const ARTICLE_LD = {
   "@type": "TechArticle",
   headline: TITLE,
   description: DESCRIPTION,
-  image: `${BASE}/og-image-rally.png`,
+  image: `${BASE}/og-image-rally-2.png`,
   // À mettre à jour quand le texte de l'article change.
   datePublished: "2026-07-01",
   dateModified: "2026-12-23",
@@ -42,13 +42,13 @@ export async function generateMetadata({
       title: TITLE,
       description: DESCRIPTION,
       url: CANONICAL,
-      images: [{ url: "/og-image-rally.png", width: 1200, height: 630, alt: TITLE }],
+      images: [{ url: "/og-image-rally-2.png", width: 1200, height: 630, alt: TITLE }],
     },
     twitter: {
       card: "summary_large_image",
       title: TITLE,
       description: DESCRIPTION,
-      images: ["/og-image-rally.png"],
+      images: ["/og-image-rally-2.png"],
     },
   };
 }
@@ -181,7 +181,7 @@ sequence   = within < playMs
           Shared play is capped at 50 simultaneous connections, to stay within the free capacity of the database. Beyond that, visitors still see the synced match and play solo.
         </p>
         <p className={p}>
-          And it’s a replay, labeled as such (<code className={code}>REPLAY · 2019 FIBA WORLD CUP · LOOP #n</code>). No fake &quot;live&quot;. The seed is the real play-by-play of the bronze final: 73 events, every point attributed, quarter scores verified against the official box score. Next comes a full redesign of the interface.
+          And it’s a replay, labeled as such: “Replay” sits right next to the logo. No fake &quot;live&quot;. The seed is the real play-by-play of the bronze final: 73 events, every point attributed, quarter scores verified against the official box score. The interface is built around one line: the gap between the two teams, across the whole game.
         </p>
         <p className={p}>
           Also out of scope, permanently: real money. Rally is a fan-engagement game. No betting, ever.

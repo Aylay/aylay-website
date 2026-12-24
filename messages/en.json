@@ -225,7 +225,7 @@
     "prodTitle": "The product",
     "prodIntro": "No streaming, just the essentials of the game live and something to play with. The idea: turn a passive viewer into an active player, no money, just for fun.",
     "f1Desc": "score, quarter and clock, derived from the engine continuously",
-    "f2Desc": "the flow of the game at a glance, the visual signature",
+    "f2Desc": "the gap between the teams across the whole game, the visual signature",
     "f3Desc": "who leads at quarter time, who is top scorer at half time, who wins bronze",
     "f4Desc": "your progress against bots and other players, live",
     "f5Desc": "the action feed, in real time",
@@ -241,12 +241,12 @@
     "awsFront": "static front, clock synced to the server, local replay fallback",
     "engineNote": "Event-sourced engine in pure TypeScript, shared by the browser and the server, with seeded bots. Predictions are checked and scored on the server. Infra as SAM (IaC, eu-west-3), WebSocket in production.",
     "f1Label": "live scoreboard",
-    "f2Label": "momentum bar",
+    "f2Label": "lead line",
     "f3Label": "predictions for fun",
     "f4Label": "shared leaderboard",
     "f5Label": "play-by-play",
     "statusTitle": "The server referee is in production.",
-    "statusBody": "Rally runs on a fixed France vs Australia match, which decouples it from any sports API. Shared clock, live player presence and a multiplayer leaderboard where everyone sees the same result. Predictions are now checked and scored on the server. A player who reloads the page gets their nickname and predictions back. Next: a full redesign. It’s my playground to push real time and AWS in real conditions.",
+    "statusBody": "Rally runs on a fixed France vs Australia match, which decouples it from any sports API. Shared clock, live player presence and a multiplayer leaderboard where everyone sees the same result. Predictions are now checked and scored on the server. A player who reloads the page gets their nickname and predictions back. The interface is fully redesigned, for phones and desktops. It’s my playground to push real time and AWS in real conditions.",
     "writeupCta": "Read the full technical write-up"
   }
 }

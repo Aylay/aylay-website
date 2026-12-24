@@ -225,7 +225,7 @@
     "prodTitle": "Le produit",
     "prodIntro": "Pas de streaming, juste l’essentiel du match en direct et de quoi jouer avec. L’idée : transformer un spectateur passif en joueur actif, sans argent, juste pour le fun.",
     "f1Desc": "score, quart-temps et chrono, dérivés du moteur en continu",
-    "f2Desc": "la dynamique du match d’un coup d’œil, la signature visuelle",
+    "f2Desc": "l’écart entre les deux équipes sur tout le match, la signature visuelle",
     "f3Desc": "qui mène à la fin du premier quart-temps, qui est meilleur marqueur à la mi-temps, qui gagne le bronze",
     "f4Desc": "votre progression face aux bots et aux autres joueurs, en direct",
     "f5Desc": "le fil des actions, en temps réel",
@@ -241,12 +241,12 @@
     "awsFront": "front statique, horloge calée sur le serveur, fallback replay local",
     "engineNote": "Moteur event-sourced en TypeScript pur, partagé par le navigateur et le serveur, avec des bots semés. Les pronostics sont vérifiés et comptés côté serveur. Infra en SAM (IaC, eu-west-3), WebSocket en prod.",
     "f1Label": "scoreboard live",
-    "f2Label": "barre de momentum",
+    "f2Label": "ligne d’écart",
     "f3Label": "pronostics pour le fun",
     "f4Label": "classement partagé",
     "f5Label": "play-by-play",
     "statusTitle": "Le serveur arbitre, en production.",
-    "statusBody": "Rally tourne sur un match figé France-Australie, ce qui le découple de toute API sportive. Horloge partagée, présence des joueurs en direct et classement multijoueur où chacun voit le même résultat. Les pronostics sont maintenant vérifiés et comptés côté serveur. Un joueur qui recharge la page retrouve son pseudo et ses pronostics. La suite : une refonte complète du design. C’est mon terrain de jeu pour pousser le temps réel et AWS en conditions réelles.",
+    "statusBody": "Rally tourne sur un match figé France-Australie, ce qui le découple de toute API sportive. Horloge partagée, présence des joueurs en direct et classement multijoueur où chacun voit le même résultat. Les pronostics sont maintenant vérifiés et comptés côté serveur. Un joueur qui recharge la page retrouve son pseudo et ses pronostics. L’interface est entièrement refaite, sur téléphone comme sur ordinateur. C’est mon terrain de jeu pour pousser le temps réel et AWS en conditions réelles.",
     "writeupCta": "Lire le write-up technique complet (en anglais)"
   }
 }
