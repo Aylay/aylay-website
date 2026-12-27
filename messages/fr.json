@@ -234,7 +234,7 @@
     "archIntro": "Front statique servi par le CDN, backend AWS event-driven, avec deux mécaniques temps réel. Une horloge partagée, dérivée d’un anchor serveur, fait voir à tous les visiteurs la même seconde du match. Et un WebSocket réunit les joueurs : le serveur décide quels pronostics comptent, les garde pour la manche en cours et calcule le classement quand un navigateur le demande. Il utilise le même moteur que le navigateur, bots déterministes compris. Si l’anchor ne répond pas, fallback gracieux sur un replay local : le site ne casse jamais.",
     "awsLambda": "expose l’anchor du match (Function URL) et pilote la room temps réel : connexion, join, pronostic",
     "awsWs": "le temps réel : présence des joueurs, pronostics et classement partagé",
-    "awsDdb": "la mémoire : anchor partagé, connexions actives, unicité des pseudos et pronostics de la manche en cours",
+    "awsDdb": "la mémoire : anchor partagé, connexions actives, unicité des pseudos, pronostics de la manche en cours et totaux par jour d’un sponsor fictif",
     "awsEb": "le gardien : surveille et régénère l’anchor en continu (self-heal)",
     "awsOps": "permissions au plus juste, logs et observabilité",
     "awsIac": "toute l’infra décrite en YAML, déployée d’une commande",

@@ -101,7 +101,7 @@ export default function RallyWriteUp({
         </p>
         <ol className="list-decimal pl-5 space-y-2.5 mb-5 marker:text-saffron-ink marker:font-mono text-[17px] leading-[1.6]">
           <li><strong className="font-semibold">Derive, don’t store.</strong> If a value can be computed from a fixed anchor, compute it. Never persist it.</li>
-          <li><strong className="font-semibold">The server only stores what cannot be derived.</strong> Presence, nicknames and the picks of the current loop. Everything else is derived by the same engine, in the browser and in the Lambda.</li>
+          <li><strong className="font-semibold">The server only stores what cannot be derived.</strong> Presence, nicknames, the picks of the current loop and the daily totals of a fictional sponsor campaign. Everything else is derived by the same engine, in the browser and in the Lambda.</li>
         </ol>
         <p className={p}>
           I build interactive brand experiences (instant-win contests, gamified campaigns) for a living. Rally is the same craft, applied to live sports, rebuilt from scratch on a stack I wanted to prove: React, TypeScript, and event-driven AWS.
@@ -191,7 +191,7 @@ sequence   = within < playMs
         <ul className={ul}>
           <li><strong className="font-semibold">Frontend:</strong> Next.js (App Router), React, TypeScript. Deployed on Vercel.</li>
           <li><strong className="font-semibold">Engine:</strong> a framework-free TypeScript package (<code className={code}>@rally/engine</code>): event stream, state folds, prediction resolution, seeded bots, leaderboard. Pure functions, no I/O: the same code runs in the browser and in the WebSocket Lambda.</li>
-          <li><strong className="font-semibold">Backend:</strong> AWS SAM, eu-west-3, Node 24 on arm64. Three Lambdas (state read, guardian, WebSocket) and four DynamoDB tables: the anchor, connections, nickname leases and the picks of each loop. API Gateway WebSocket routes written as raw ApiGatewayV2 resources.</li>
+          <li><strong className="font-semibold">Backend:</strong> AWS SAM, eu-west-3, Node 24 on arm64. Four Lambdas (state read, guardian, WebSocket, campaign numbers) and five DynamoDB tables: the anchor, connections, nickname leases, the picks of each loop and the daily totals of a fictional sponsor campaign. API Gateway WebSocket routes written as raw ApiGatewayV2 resources.</li>
           <li><strong className="font-semibold">Monthly bill:</strong> approximately zero. One item read on page load, one hourly guardian invocation, and WebSocket messages when people actually play. Derive-don’t-store is also a pricing strategy.</li>
         </ul>
 
