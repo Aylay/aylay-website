@@ -115,16 +115,15 @@ export default function RallyWriteUp({
           The obvious answer is a server tick: a process that advances the match state every 1.5 seconds and pushes it out. I rejected it for two reasons. First, AWS EventBridge scheduled rules have a hard one-minute floor: you simply cannot tick a Lambda every 1.5 seconds with a scheduler. Second, a Lambda that keeps itself alive in a loop is fragile and wasteful: you pay compute to move a cursor forward, forever.
         </p>
         <p className={p}>
-          So there is no cursor. There is only one fixed timestamp in DynamoDB: <code className={code}>baseStartedAt</code>, the moment the very first loop started. Everything else is arithmetic:
+          So there is no cursor. There is only one timestamp in DynamoDB: <code className={code}>baseStartedAt</code>, the point every loop is counted from. Everything else is arithmetic:
         </p>
         <pre tabIndex={0} className="bg-card border border-line rounded-xl p-5 overflow-x-auto my-7">
-          <code className="font-mono text-[13px] leading-[1.75] whitespace-pre">{`cycleMs    = lastSequence × tickMs + pauseMs
+          <code className="font-mono text-[13px] leading-[1.75] whitespace-pre">{`cycleMs    = lastSequence × tickMs + halfTimeMs + pauseMs
 elapsed    = now − baseStartedAt
 cycleIndex = floor(elapsed / cycleMs)        // which loop are we on
 within     = elapsed % cycleMs               // where inside the loop
-sequence   = within < playMs
-             ? floor(within / tickMs) + 1    // current match event
-             : lastSequence                  // break between loops`}</code>
+sequence   = the last one with
+             startOf(sequence) <= within     // half time stretches two of them`}</code>
         </pre>
         <p className={p}>
           The match &quot;runs&quot; 24/7 at zero cost, because it doesn’t run at all: it’s derived on demand. The loop wraps instantly, there’s no drift, and there’s nothing to crash.
